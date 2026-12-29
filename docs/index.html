@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d7c75">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dq8dwmysp7hk1.cloudfront.net https://wise.com; connect-src 'self' https://api.frankfurter.dev https://api.wise.com https://www.bankofcanada.ca https://open.er-api.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Compare International Money Transfers | SendRate Global</title>
+  <meta name="description" content="Compare international money transfers and discover how much your recipient could actually receive. Compare verified provider quotes, fees and delivery estimates worldwide.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M24 8L8 14.5l5.5 2.2L15.7 22 24 8z' fill='%235eead4'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261229p1v2">
+  <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
+  <link rel="preconnect" href="https://open.er-api.com" crossorigin>
+  <link rel="preconnect" href="https://api.wise.com" crossorigin>
+  <link rel="preconnect" href="https://www.bankofcanada.ca" crossorigin>
+  <link rel="canonical" href="https://anysskc-commits.github.io/sendrate-global/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compare. Save. Send. | SendRate Global">
+  <meta property="og:description" content="Get the best money transfer rates worldwide with real-time comparisons across transfer services and banks.">
+  <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/">
+  <script src="config.js?v=20261229b" defer></script>
+  <script src="data.js" defer></script>
+  <script src="world-map.js?v=20261229b" defer></script>
+  <script src="fx-engine.js?v=20261229b" defer></script>
+  <script src="providers-db.js?v=20261229p1v2" defer></script>
+  <script src="quote-engine.js?v=20261229p1v2" defer></script>
+  <script src="home.js?v=20261229p1v2" defer></script>
+  <link rel="stylesheet" href="theme.css?v=20261229p1v2">
+  <script src="theme.js"></script>
+  <script src="snapshot.js?v=20261229b" defer></script>
+</head>
+<body data-page="home">
+  <a class="sr-only" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SendRate Global home">
+        <span class="brand-mark brand-plane" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.42 2.58a1 1 0 0 0-1.07-.22l-17.5 6.6a1 1 0 0 0-.04 1.86l6.92 2.78 2.78 6.92a1 1 0 0 0 .93.63h.04a1 1 0 0 0 .91-.65l6.6-17.5a1 1 0 0 0-.19-.42zM10.55 12.1 5.75 10.18l11.1-4.19-6.3 6.11zm1.35 1.35 6.11-6.3-4.19 11.1-1.92-4.8z"/></svg></span><span class="brand-word">Send<span class="brand-accent">Rate</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Rates</a>
+        <a href="markets.html">Markets</a>
+        <a href="providers.html">Providers</a>
+        <a href="insights.html">Insights</a>
+        <a href="convert.html">Converter</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="alerts.html">Alerts</a>
+        <a href="dashboard.html" class="nav-signin">Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-stack cv hero-calc-anchor" id="main-content">
+    <section class="calc-shell" id="compare" aria-label="International transfer comparison">
+      <div class="premium-stage">
+  <section class="hero hero-home">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">GLOBAL MONEY TRANSFER COMPARISON</span>
+
+        <h1 class="hero-display">
+          Your money.<br>
+          <span class="hero-accent">More value.</span><br>
+          Everywhere.
+        </h1>
+
+        <p class="lede">
+          Compare international money transfers and discover how much your recipient could actually receive.
+        </p>
+
+        <div class="hero-actions">
+        <a class="hero-primary-cta" href="#transfer-calculator">
+          Compare transfer rates
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="hero-secondary-cta" href="#how-it-works">How it works</a>
+        </div>
+        <ul class="hero-trust-list" aria-label="SendRate benefits">
+          <li>Compare actual recipient payouts</li>
+          <li>See fees, rates and delivery estimates</li>
+          <li>Only verified live quotes are ranked</li>
+        </ul>
+
+
+
+        <p class="hero-microcopy">
+          Free to compare · No account required
+        </p>
+      </div>
+      <div class="hero-map" id="hero-world-map"></div>
+    </div>
+  </section>
+
+
+      <div class="premium-calculator" id="transfer-calculator">
+        <div class="premium-calc-head">
+          <div>
+            <span class="premium-kicker">INTERNATIONAL MONEY TRANSFER</span>
+            <h2>Find your best transfer</h2>
+          </div>
+          <button type="button" id="copy-link" class="premium-share" aria-label="Copy link to this transfer">Copy link</button>
+        </div>
+        <p id="copy-link-status" class="copy-link-status" role="status" hidden></p>
+      <div class="calc-pill-bar">
+        <div class="calc-pill-group calc-send-group">
+          <label for="amount" class="calc-pill-label">You send</label>
+          <div class="calc-pill-row">
+            <div class="calc-amount-wrap">
+              <span id="from-symbol" class="calc-symbol" aria-hidden="true"></span>
+              <input id="amount" type="text" inputmode="decimal" autocomplete="off" value="1000" aria-label="Amount to send" aria-describedby="amount-error" aria-invalid="false">
+            </div>
+            <div class="calc-pair-selects">
+              <select id="fromCountry" aria-label="Sending country"></select>
+              <select id="fromCur" aria-label="Sending currency"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="swap-col">
+          <button type="button" id="swap-route" class="btn-swap" aria-label="Swap sending and receiving countries and currencies" title="Swap countries">⇄</button>
+        </div>
+
+        <div class="calc-pill-group calc-recv-group">
+          <span class="calc-pill-label">They receive</span>
+          <div class="calc-pill-row">
+            <div class="calc-recv-stack">
+              <div id="receive-preview" class="calc-recv-value" aria-live="polite">…</div>
+              <span id="receive-kind" class="calc-recv-kind">Indicative market reference</span>
+            </div>
+            <div class="calc-pair-selects">
+              <select id="toCountry" aria-label="Receiving country"></select>
+              <select id="toCur" aria-label="Receiving currency"></select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="amount-error" class="amount-error" role="alert" hidden></div>
+      <div id="url-notice" class="url-notice" role="status" hidden></div>
+      <div id="currency-notice" class="currency-notice" role="status" hidden></div>
+      <div class="calc-subbar">
+        <div class="amount-presets" id="amount-presets" role="group" aria-label="Quick send amounts">
+          <span class="preset-label">Quick amount:</span>
+          <button type="button" class="preset-chip" data-amount="250">250</button>
+          <button type="button" class="preset-chip" data-amount="500">500</button>
+          <button type="button" class="preset-chip active" data-amount="1000">1,000</button>
+          <button type="button" class="preset-chip" data-amount="5000">5,000</button>
+        </div>
+      </div>
+
+
+
+              <div class="payout-filter" id="payout-filter-wrap">
+                <label for="payout-filter">Recipient payout method</label>
+                <select id="payout-filter" class="sort-select" disabled aria-describedby="payout-filter-note">
+                  <option value="all">All payout methods</option>
+                </select>
+                <span id="payout-filter-note" class="payout-filter-note"></span>
+              </div>
+        <div class="calc-cta-col">
+          <button type="button" id="go" class="btn-compare">Compare transfer providers →</button>
+        </div>
+
+
+      </div>
+
+      </div>
+
+      <ul class="premium-trust" aria-label="How SendRate compares transfers">
+        <li><span class="trust-icon" aria-hidden="true">✓</span><div><strong>Verified provider quotes</strong><span>Only quotes for your exact route</span></div></li>
+        <li><span class="trust-icon" aria-hidden="true">↗</span><div><strong>Ranked by recipient payout</strong><span>After fees and exchange rates</span></div></li>
+        <li><span class="trust-icon" aria-hidden="true">◎</span><div><strong>Transparent transfer costs</strong><span>Fees, rates and delivery estimates</span></div></li>
+        <li><span class="trust-icon" aria-hidden="true">◇</span><div><strong>Separate market reference</strong><span>Never ranked as a transfer offer</span></div></li>
+      </ul>
+
+      <div id="best-offer" hidden></div>
+
+      <div class="fx-strip" id="fx-strip" aria-live="polite" aria-label="Universal currency conversion">
+        <div class="fx-strip-head">
+          <div class="fx-strip-head-left">
+            <span class="fx-strip-eyebrow">Market reference rate</span>
+            <span class="fx-strip-disclaimer">Indicative only · Not a guaranteed remittance quote</span>
+          </div>
+          <span class="fx-strip-pair" id="fx-pair">—</span>
+        </div>
+        <div class="fx-strip-grid">
+          <div class="fx-cell">
+            <span class="fx-cell-label">Exchange rate</span>
+            <strong class="fx-cell-value" id="fx-rate">Loading live rate…</strong>
+          </div>
+          <div class="fx-cell">
+            <span class="fx-cell-label">Converted amount</span>
+            <strong class="fx-cell-value fx-cell-converted" id="fx-converted">…</strong>
+          </div>
+          <div class="fx-cell">
+            <span class="fx-cell-label">Rate source</span>
+            <span class="fx-badge" id="fx-source">—</span>
+          </div>
+          <div class="fx-cell">
+            <span class="fx-cell-label">Rate date</span>
+            <span class="fx-cell-value fx-cell-date" id="fx-date">—</span>
+          </div>
+        </div>
+        <p class="fx-note" id="fx-note" hidden></p>
+      </div>
+
+      <div class="card compare-more-card">
+        <div class="compare-more-head">
+          <div><h2>Compare transfer providers</h2><p class="premium-section-sub">Verified quotes for your route, ranked by what your recipient receives.</p></div>
+          <a href="providers.html" class="view-all-link">View all →</a>
+        </div>
+
+        <div class="cmp-meta-strip">
+          <div id="status" class="status-chips" aria-live="polite"></div>
+          <div id="ref" class="ref-chips"></div>
+        </div>
+
+        <details class="filters-disclosure" id="filters-panel">
+          <summary class="filters-summary">Filters &amp; Sort</summary>
+          <div class="filters-body">
+            <div class="calc-toolbar" id="calc-toolbar" hidden>
+              <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter providers and banks">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="transfer">Transfer services</button>
+                <button type="button" class="filter-btn" data-filter="bank">Banks</button>
+                <button type="button" class="filter-btn" data-filter="fast">Fast delivery</button>
+              </div>
+              <div class="toolbar-right">
+                <div class="sort-bar" id="sort-bar" role="group" aria-label="Sort comparison results">
+                  <label for="sort-select" class="sr-only">Sort by</label>
+                  <select id="sort-select" class="sort-select" aria-label="Sort comparison results">
+                    <option value="payout">Sort: Highest payout</option>
+                    <option value="fee">Sort: Lowest fees</option>
+                    <option value="rate">Sort: Best exchange rate</option>
+                    <option value="speed">Sort: Fastest delivery</option>
+                  </select>
+                </div>
+                <div class="engine-controls">
+                  <button type="button" id="refresh-quotes" class="btn-secondary btn-xs">Refresh</button>
+                  <button type="button" id="toggle-autorefresh" class="btn-secondary btn-xs" aria-pressed="true">Auto-refresh: 2m</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div id="results" class="cmp-wrap" aria-busy="false"></div>
+        <div id="route-empty-disclosure" class="route-disclosure-wrap" hidden></div>
+        <details id="checked-sources" class="why-no-providers checked-sources" hidden>
+          <summary class="why-no-providers-summary">Checked sources</summary>
+          <div id="checked-sources-body" class="why-no-providers-body"></div>
+        </details>
+        <div id="directory-providers" class="dir-section" hidden></div>
+
+        <p class="disclaimer-line"><small>Live provider and bank quotes come from configured feeds (Wise Comparison API v4) and are separated from official central-bank published rates (Bank of Canada) and Frankfurter indicative market references. Confirm final checkout terms with the provider. SendRate never holds or sends money.</small></p>
+        <div class="source-footer-note" id="source-status-bar"><span class="source-footer-label">Data feeds:</span> <div class="engine-pills engine-pills-subtle" id="source-pills" aria-label="Configured quote data sources"></div></div>
+      </div>
+    </section>
+
+    <section class="premium-how" id="how-it-works" aria-labelledby="how-title">
+      <div class="premium-how-head">
+        <span class="premium-kicker">HOW SENDRATE WORKS</span>
+        <h2 id="how-title">A clearer way to send money abroad</h2>
+        <p>Compare the whole transfer, not just an exchange rate. SendRate is a free comparison service and never sends or holds your money.</p>
+      </div>
+      <ol class="premium-steps">
+        <li><span class="step-number">01</span><h3>Enter your transfer</h3><p>Choose the sending and receiving countries and enter your amount. Currencies follow the countries you select.</p></li>
+        <li><span class="step-number">02</span><h3>Compare actual payouts</h3><p>We rank verified quotes for your exact route by the amount your recipient receives after fees. Filter by payout method when providers disclose it.</p></li>
+        <li><span class="step-number">03</span><h3>Continue to the provider</h3><p>Review the fee, exchange rate and estimated delivery time, then confirm the final terms directly with the provider.</p></li>
+      </ol>
+      <div class="premium-rate-note">
+        <div><strong>Provider quotes</strong><p>Quoted exchange rates, transfer fees and recipient payouts from transfer providers. Only verified quotes are ranked.</p></div>
+        <div><strong>Indicative market rates</strong><p>Reference conversions for context only. They are not transfer offers and never determine the best deal.</p></div>
+      </div>
+    </section>
+
+    <section class="card home-wide">
+      <div class="section-head">
+        <h2>Popular transfer corridors</h2>
+        <a href="nepal-india.html">Nepal &amp; India calculator →</a>
+      </div>
+      <div class="corridor-grid" id="popular-corridors"></div>
+    </section>
+
+    <section class="card home-wide">
+      <div class="section-head">
+        <h2>Global exchange-rate snapshot</h2>
+        <span class="qbadge qbadge-ref">Indicative reference rates</span>
+      </div>
+      <p id="snapshot-status" role="status">Loading market data…</p>
+      <div class="movers" id="snapshot"></div>
+      <p class="compact-links"><a href="markets.html">Full Markets dashboard</a> · <a href="analytics.html">Historical analytics (7D–5Y)</a> · <a href="convert.html">Convert 160+ currencies</a></p>
+    </section>
+
+    <section class="card home-wide">
+      <div class="section-head">
+        <h2>Popular currency pairs</h2>
+        <a href="convert.html">Open currency converter →</a>
+      </div>
+      <div class="link-grid">
+        <a href="usd-to-eur.html">USD → EUR</a>
+        <a href="gbp-to-usd.html">GBP → USD</a>
+        <a href="usd-to-jpy.html">USD → JPY</a>
+        <a href="usd-to-inr.html">USD → INR</a>
+        <a href="usd-to-npr.html">USD → NPR</a>
+        <a href="gbp-to-npr.html">GBP → NPR</a>
+        <a href="aud-to-npr.html">AUD → NPR</a>
+        <a href="aed-to-npr.html">AED → NPR</a>
+        <a href="usd-to-php.html">USD → PHP</a>
+        <a href="usd-to-mxn.html">USD → MXN</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Market reference rate (not a transfer quote)</strong> — Source: Frankfurter Central Bank Blend (Frankfurter API v2) &amp; Bank of Canada Valet API. <strong>Provider &amp; bank transfer quotes</strong> — Source: Wise Comparison API v4; confirm final checkout terms with the provider or bank. SendRate is a free, read-only financial information platform: it never holds, sends, or exchanges money.</p>
+      <div class="trust-note">
+        <p><strong>Data separation:</strong> Live verified provider/bank quotes, indicative reference rates, and information-only directory entries are always labelled separately.</p>
+        <p><strong>Contact / Feedback:</strong> <a href="https://github.com/anysskc-commits/sendrate-global/issues" target="_blank" rel="noopener noreferrer">Report a rate discrepancy or ask a question</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="providers.html">Providers &amp; Banks</a>
+        <a href="currencies.html">Currencies</a>
+        <a href="countries.html">Countries</a>
+        <a href="alerts.html">Rate Alerts</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
