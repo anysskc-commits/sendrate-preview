@@ -293,6 +293,24 @@
     return (item.deliveryEstimate && item.deliveryEstimate.label) || "Not disclosed";
   }
 
+  /* A quote is labelled "Live" only when the provider's own quote time (Wise dateCollected)
+     is recent. Cut-off: 6 hours. Wise describes its comparison quotes as collected roughly hourly,
+     so 6 hours allows normal collection delays but excludes quotes many hours old. A quote with no
+     valid quote time, or a quote time more than 1 hour in the future, is never labelled Live. */
+  var LIVE_QUOTE_MAX_AGE_MS = 6 * 60 * 60 * 1000;
+  var QUOTE_TIME_FUTURE_TOLERANCE_MS = 60 * 60 * 1000;
+  function quoteTimeState(item) {
+    var t = quoteTime(item);
+    var ms = typeof t === "string" && t ? Date.parse(t) : NaN;
+    if (!isFinite(ms)) return "unknown";
+    var age = Date.now() - ms;
+    if (age < -QUOTE_TIME_FUTURE_TOLERANCE_MS) return "unknown";
+    return age <= LIVE_QUOTE_MAX_AGE_MS ? "recent" : "older";
+  }
+  function isLiveQuote(item) {
+    return !!item && item.freshness === "live" && !item.isStale && quoteTimeState(item) === "recent";
+  }
+
   function dataStatusMeta(item) {
     if (item.dataType === "official_bank_published_rate") {
       return { label: "Official bank-published rate", cls: "qbadge qbadge-official" };
@@ -315,7 +333,15 @@
     if (item.freshness !== "live") {
       return { label: "Quote status unavailable", cls: "qbadge qbadge-ref" };
     }
-    if (item.dataType === "bank_transfer_quote" || item.institutionType === "bank") {
+    var bank = item.dataType === "bank_transfer_quote" || item.institutionType === "bank";
+    var timeState = quoteTimeState(item);
+    if (timeState === "unknown") {
+      return { label: (bank ? "Bank quote" : "Provider quote") + " · quote time not disclosed", cls: "qbadge qbadge-cached" };
+    }
+    if (timeState === "older") {
+      return { label: (bank ? "Earlier bank quote" : "Earlier provider quote") + " · over 6 hours old", cls: "qbadge qbadge-cached" };
+    }
+    if (bank) {
       return { label: "Live bank quote", cls: "qbadge qbadge-bank" };
     }
     return { label: "Live provider quote", cls: "qbadge qbadge-live" };
@@ -1606,7 +1632,7 @@
   ];
   var GULF_LABEL = "Published exchange rates · fees shown where the provider publishes them · not a live executable quote";
   var NO_FEE = "Fee not published, confirm with provider";
-  var gulfData = null, gulfLoading = null, gulfFailed = false, gulfRoute = null, gulfJumpCard = null;
+  var gulfData = null, gulfLoading = null, gulfFailed = false, gulfRoute = null, gulfJumpCard = null, approvedSources = null;
 
   function scrollToSection(node, focusNode) {
     if (!node || !node.scrollIntoView) return;
@@ -1659,13 +1685,29 @@
   function loadGulfData() {
     if (gulfData) return Promise.resolve(gulfData);
     if (gulfLoading) return gulfLoading;
-    gulfLoading = fetch("data/published-rates.json", { cache: "no-cache" }).then(function (r) {
-      if (!r.ok) throw new Error("published rates unavailable");
-      return r.json();
-    }).then(function (d) {
+    var approvalReq = fetch("data/approved-sources.json", { cache: "no-cache" }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (reg) {
+      if (reg && reg.approved && typeof reg.approved === "object") approvedSources = reg.approved;
+    }).catch(function () { return null; });
+    gulfLoading = Promise.all([
+      fetch("data/published-rates.json", { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("published rates unavailable");
+        return r.json();
+      }),
+      approvalReq
+    ]).then(function (res) {
+      var d = res[0];
       if (!d || !Array.isArray(d.providers)) throw new Error("invalid published rates");
       gulfData = d;
       gulfFailed = false;
+      var mfStatus = $("mf-refresh-status");
+      if (mfStatus && typeof d.generatedAt === "string" && isFinite(Date.parse(d.generatedAt))) {
+        var ageM = (Date.now() - Date.parse(d.generatedAt)) / 60000;
+        mfStatus.textContent = ageM <= 90
+          ? "Published rates updated " + formatTimestamp(d.generatedAt) + " · 30m refresh"
+          : "Published rates updated " + formatTimestamp(d.generatedAt) + " (refresh overdue)";
+      }
       return d;
     }).catch(function () {
       gulfFailed = true;
@@ -1682,8 +1724,15 @@
     if (C[route.tc] !== route.to) return false;
     return route.to !== "USD" || route.tc === "US";
   }
+  function isApprovedPublishedSource(e) {
+    if (!approvedSources) return true;
+    var sid = e && (e.sourceId || e.id);
+    if (!sid) return false;
+    var rec = approvedSources[sid];
+    return !!(rec && rec.status === "approved");
+  }
   function gulfEntries(route) {
-    return gulfData ? gulfData.providers.filter(function (e) { return gulfMatches(e, route); }) : [];
+    return gulfData ? gulfData.providers.filter(function (e) { return gulfMatches(e, route) && isApprovedPublishedSource(e); }) : [];
   }
   function updateGulfBoard(sc, tc, s, t, amt) {
     if (!own(PUBLISHED_FROM, sc) || s !== PUBLISHED_FROM[sc] || s === t) { hideGulfBoard(); return; }
@@ -1805,6 +1854,25 @@
     var act = el("div", "", li, "gulf-act");
     var a = gulfLink(act, e.sourceUrl, "Visit provider", "gulf-visit");
     if (a) a.setAttribute("aria-label", "Visit provider: " + e.provider);
+
+    var det = el("details", "", li, "gulf-details");
+    var sum = el("summary", "Details", det);
+    sum.setAttribute("aria-label", "More details for " + e.provider);
+    var grid = el("div", "", det, "gulf-details-grid");
+    function addDetail(k, v) {
+      var item = el("div", "", grid, "gulf-details-item");
+      el("span", k, item, "gulf-details-k");
+      el("span", v, item, "gulf-details-v");
+    }
+    addDetail("Quote type", String(e.rateType || "Published exchange rate") + " (estimate, not checkout quote)");
+    addDetail("Exchange rate", "1 " + cur + " = " + fmtRate(e.rate) + " " + to);
+    addDetail("Fee status", r.fee !== null
+      ? ((e.fee.maximum ? "Up to " : "") + fmtConverted(r.fee, cur) + " (published)")
+      : (feeHint(e.fee, cur, now) || "Fee not published — confirm with provider"));
+    addDetail("Last fetched", formatFullTimestamp(e.fetchedAt));
+    if (hasPub) addDetail("Provider published", formatFullTimestamp(e.publishedAt));
+    if (e.referenceRate > 0) addDetail("Reference rate", "1 " + cur + " = " + fmtRate(e.referenceRate) + " " + to);
+    addDetail("Approval", "Admin-approved source (" + String(e.sourceId || e.id || "verified") + ")");
   }
   function renderGulfBoard() {
     var box = $("gulf-board");
@@ -1819,7 +1887,15 @@
     var h = el("h2", route.legacy ? "Gulf → Nepal provider rates" : "Published provider rates", head, "gulf-title");
     h.id = "gulf-board-title";
     el("p", GULF_LABEL, box, "gulf-label");
-    el("p", "Rates refresh about every 30 minutes. Where a fee is published, it is deducted from your " + fmtConverted(route.amt, cur) +
+    var savedAt = gulfData && typeof gulfData.generatedAt === "string" && isFinite(Date.parse(gulfData.generatedAt)) ? gulfData.generatedAt : null;
+    /* The refresh is scheduled every 30 minutes. Only repeat that when the saved data is recent
+       (within 90 minutes, i.e. no more than two missed runs); otherwise say it is overdue. */
+    var savedAgeMin = savedAt ? (Date.now() - Date.parse(savedAt)) / 60000 : null;
+    var savedText = !gulfData ? ""
+      : !savedAt ? "Last update time for these published rates is not available. "
+      : savedAgeMin <= 90 ? "Rates refresh about every 30 minutes. Published rates last updated: " + formatTimestamp(savedAt) + ". "
+      : "Published rates last updated: " + formatTimestamp(savedAt) + ". That is more than 90 minutes ago, so the usual 30-minute refresh is overdue. ";
+    el("p", savedText + "Check the time shown on each rate. Where a fee is published, it is deducted from your " + fmtConverted(route.amt, cur) +
       " and the rest is converted at the published rate.", box, "gulf-meta");
 
     if (!gulfData) {
@@ -1990,7 +2066,7 @@
         }
         if ($("receive-kind")) {
           var topFreshness = byPayout[0].freshness;
-          $("receive-kind").textContent = (topFreshness === "stale" ? "Best stale quote · " : topFreshness === "cached" ? "Best cached quote · " : "Best live quote · ") + byPayout[0].name;
+          $("receive-kind").textContent = (topFreshness === "stale" ? "Best stale quote · " : topFreshness === "cached" ? "Best cached quote · " : isLiveQuote(byPayout[0]) ? "Best live quote · " : "Best quote · ") + byPayout[0].name;
           $("receive-kind").className = "calc-recv-kind calc-recv-kind-live";
         }
         renderBestOffer(byPayout, currentMeta);

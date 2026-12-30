@@ -940,7 +940,8 @@
         "<div><dt>" + feeLabel + "</dt><dd>" + esc(fmtSrcMoney(q.fee, state.source)) + "</dd></div>" +
         (opts.rateMode ? "" : '<div><dt>Delivery method</dt><dd>' + esc(deliveryMethod(p, q)) + "</dd></div>" +
           '<div><dt>Estimated delivery</dt><dd>' + esc(estimatedDelivery(p, q)) + "</dd></div>") +
-        '<div><dt>' + (opts.rateMode ? "Quote time" : "Quote timestamp") + '</dt><dd>' + esc(fmtCollected(q.dateCollected)) + "</dd></div>" +
+        '<div><dt>' + (opts.rateMode ? "Quote time" : "Quote timestamp") + '</dt><dd>' + esc(fmtCollected(q.dateCollected)) +
+          (!opts.rateMode && quoteAgeLabel(q) ? ' <span class="chip quote-age">' + esc(quoteAgeLabel(q)) + "</span>" : "") + "</dd></div>" +
       "</dl>" + countryNote +
       (opts.rateMode ? "" : '<label class="pick"><input type="checkbox" data-cmp="' + esc(p.alias + "|" + (p.sendCountry || "")) + '"> Compare</label>') +
       '<details class="more"><summary>About this quote</summary><p>Estimate from the Wise Comparison API, not an offer. Intermediary or receiving-bank charges and the final checkout rate may change what arrives. Delivery times are not guaranteed.</p></details>' +
@@ -1007,6 +1008,16 @@
       : rows.length ? "<p class=\"fine\">Select one more provider to compare.</p>" : "";
   }
   var copyText = "";
+  /* "Live" label rule, same as the homepage: a quote is recent only when the provider's own
+     quote time (dateCollected) is within the last 6 hours. Missing or invalid times are not recent. */
+  var LIVE_QUOTE_MAX_AGE_MS = 6 * 60 * 60 * 1000;
+  function quoteAgeLabel(q) {
+    var ms = q && typeof q.dateCollected === "string" && q.dateCollected ? Date.parse(q.dateCollected) : NaN;
+    if (!isFinite(ms)) return "Quote time not disclosed";
+    var age = Date.now() - ms;
+    if (age < -60 * 60 * 1000) return "Quote time not disclosed";
+    return age <= LIVE_QUOTE_MAX_AGE_MS ? "" : "Older quote · over 6 hours old";
+  }
   /* Best value uses only live payout quotes collected in the last 24 hours. */
   function isRecent(q) {
     var age = Date.now() - Date.parse(q.dateCollected);
@@ -1040,7 +1051,7 @@
           '<button type="button" class="btn btn-outline" data-act="copy">Copy result</button> <button type="button" class="btn btn-outline" data-act="share">Share</button></div>';
       }
     }
-    var status = data.cached ? "Cached quotes" : data.rateMode ? "Indicative rates" : "Quotes from live feed";
+    var status = data.cached ? "Cached quotes" : data.rateMode ? "Indicative rates" : "Provider quotes · each shows its own quote time";
     box.insertAdjacentHTML("afterbegin", head + '<div class="compare-tools"><span class="chip">' + status + "</span>" +
       (data.rateMode ? "" : '<label>Sort <select data-act="sort"><option value="payout">Highest payout</option><option value="fee">Lowest fee</option></select></label>') +
       (data.rateMode ? "" : speedControl()) +

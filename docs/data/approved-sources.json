@@ -1,0 +1,381 @@
+{
+  "approved": {
+    "ajx-om": {
+      "configHash": "691ee75d2dfc9fc7",
+      "currencies": [
+        "OMR"
+      ],
+      "id": "ajx-om",
+      "kind": "TT rate",
+      "note": "Grandfathered active source",
+      "provider": "Al Jadeed Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://aljadeedexchange.com.om/rate"
+    },
+    "al-zaman-qa": {
+      "configHash": "a9f45e9b988c9f5c",
+      "currencies": [
+        "QAR"
+      ],
+      "id": "al-zaman-qa",
+      "kind": "TT sell rate",
+      "note": "Grandfathered active source",
+      "provider": "Al Zaman Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://alzamanexchange.com.qa/live-currency-rates/"
+    },
+    "biieco-bh": {
+      "configHash": "dec0bb1cb69bff4b",
+      "country": "BH",
+      "id": "biieco-bh",
+      "kind": "Credit to account rate",
+      "note": "Grandfathered active source",
+      "provider": "BIIECO",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://biieco.com/"
+    },
+    "city-exchange-qa": {
+      "configHash": "c181744e285c9d5a",
+      "currencies": [
+        "QAR"
+      ],
+      "id": "city-exchange-qa",
+      "kind": "Remittance rate",
+      "note": "Grandfathered active source",
+      "provider": "City Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://cityexchange.qa/currency_rate"
+    },
+    "cross-kr": {
+      "configHash": "0b73037efdba20f4",
+      "country": "KR",
+      "id": "cross-kr",
+      "kind": "Today's rate",
+      "note": "Grandfathered active source",
+      "provider": "CROSS",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.crossenf.com/en/remittance"
+    },
+    "dcom-jp": {
+      "configHash": "aaf9893cbdaf1295",
+      "country": "JP",
+      "id": "dcom-jp",
+      "kind": "Daily exchange rate",
+      "note": "Grandfathered active source",
+      "provider": "DCOM Money Express",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://sendmoney.co.jp/en/fx-rate"
+    },
+    "eastern-qa": {
+      "configHash": "5f4c3f9699099174",
+      "country": "QA",
+      "id": "eastern-qa",
+      "kind": "Today's remittance rate",
+      "note": "Grandfathered active source",
+      "provider": "Eastern Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://easternexchange.com.qa/"
+    },
+    "expresslinks-gb": {
+      "configHash": "f2ca75ba240ea65a",
+      "country": "GB",
+      "id": "expresslinks-gb",
+      "kind": "Calculator rate",
+      "note": "Grandfathered active source",
+      "provider": "Express Links",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.expresslinksintl.com/"
+    },
+    "federal-ae": {
+      "configHash": "4cc2feaae54d163c",
+      "currencies": [
+        "AED"
+      ],
+      "id": "federal-ae",
+      "kind": "Money transfer rate",
+      "note": "Grandfathered active source",
+      "provider": "Federal Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://federalexchange.ae/"
+    },
+    "felix-us": {
+      "configHash": "69703580382f832b",
+      "country": "US",
+      "id": "felix-us",
+      "kind": "Standard exchange rate",
+      "note": "Grandfathered active source",
+      "provider": "Félix",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.felixpago.com/en"
+    },
+    "global-exchange-qa": {
+      "configHash": "2be2f56503e4ea7a",
+      "currencies": [
+        "QAR"
+      ],
+      "id": "global-exchange-qa",
+      "kind": "Published exchange rate",
+      "note": "Grandfathered active source",
+      "provider": "Global Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.globalexchange.com.qa/"
+    },
+    "hadi-ae": {
+      "configHash": "ae8f3ad97a23e4d7",
+      "currencies": [
+        "AED"
+      ],
+      "id": "hadi-ae",
+      "kind": "Money transfer rate",
+      "note": "Grandfathered active source",
+      "provider": "Hadi Express Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://hadiexchange.ae/"
+    },
+    "ime": {
+      "configHash": "c776e6341053c024",
+      "currencies": [
+        "AED",
+        "BHD",
+        "KWD",
+        "QAR"
+      ],
+      "id": "ime",
+      "kind": "Remittance rate",
+      "note": "Grandfathered active source",
+      "provider": "IME Remit",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://imeremit.com.np/exchange-rate/"
+    },
+    "kangaroo-au": {
+      "configHash": "4d83a29423d8fc69",
+      "country": "AU",
+      "id": "kangaroo-au",
+      "kind": "Calculator rate",
+      "note": "Grandfathered active source",
+      "provider": "Kangaroo Service",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.kangaroo-service.com/au/countries"
+    },
+    "kbe-kw": {
+      "configHash": "c90a74a7c1a41c79",
+      "currencies": [
+        "KWD"
+      ],
+      "id": "kbe-kw",
+      "kind": "Transfer rate",
+      "note": "Grandfathered active source",
+      "provider": "Kuwait Bahrain Exchange (KBE)",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://kbe.com.kw/currencyrate.php"
+    },
+    "multinet-ae": {
+      "configHash": "4b75656980858003",
+      "currencies": [
+        "AED"
+      ],
+      "id": "multinet-ae",
+      "kind": "T.T rate",
+      "note": "Grandfathered active source",
+      "provider": "Multinet Trust Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.multinettrust.com/rates/"
+    },
+    "musandam-om": {
+      "configHash": "b8ac40f8873bfd0b",
+      "country": "OM",
+      "id": "musandam-om",
+      "kind": "Direct bank credit rate",
+      "note": "Grandfathered active source",
+      "provider": "Musandam Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.musandamexchange.om/"
+    },
+    "national-exchange-qa": {
+      "configHash": "577cf5465214ccb1",
+      "currencies": [
+        "QAR"
+      ],
+      "id": "national-exchange-qa",
+      "kind": "Transfer rate",
+      "note": "Grandfathered active source",
+      "provider": "National Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://nationalexchangeqatar.com/"
+    },
+    "onyx-ae": {
+      "configHash": "90f136f90a383e3f",
+      "currencies": [
+        "AED"
+      ],
+      "id": "onyx-ae",
+      "kind": "Transfer rate",
+      "note": "Grandfathered active source",
+      "provider": "Onyx Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://onyx-exchange.com/"
+    },
+    "orient-ae": {
+      "configHash": "7a8d2687aa4a8daa",
+      "currencies": [
+        "AED"
+      ],
+      "id": "orient-ae",
+      "kind": "Transfer rate",
+      "note": "Grandfathered active source",
+      "provider": "Orient Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.orientexchange.com/Orient/CurrencyRates"
+    },
+    "pk-om": {
+      "configHash": "e8e464f2bb09ca9e",
+      "currencies": [
+        "OMR"
+      ],
+      "id": "pk-om",
+      "kind": "Remittance TT rate",
+      "note": "Grandfathered active source",
+      "provider": "Purshottam Kanji Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.pkexchange.com.om/rates/"
+    },
+    "progoti-ae": {
+      "configHash": "b65be70a1d2d1473",
+      "currencies": [
+        "AED"
+      ],
+      "id": "progoti-ae",
+      "kind": "Bank transfer rate",
+      "note": "Grandfathered active source",
+      "provider": "Progoti Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.progotiexchange.com/"
+    },
+    "sharaf-ae": {
+      "configHash": "2eb0a96f4279e164",
+      "currencies": [
+        "AED"
+      ],
+      "id": "sharaf-ae",
+      "kind": "Published exchange rate",
+      "note": "Grandfathered active source",
+      "provider": "Sharaf Exchange",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.sharafexchange.ae/"
+    },
+    "smtj-jp": {
+      "configHash": "9ea582e7e4516995",
+      "country": "JP",
+      "id": "smtj-jp",
+      "kind": "Bank transfer / walk-in rate",
+      "note": "Grandfathered active source",
+      "provider": "Speed Money Transfer Japan",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.smtj.co.jp/"
+    },
+    "speedfast-gb": {
+      "configHash": "83bc0367e4757166",
+      "country": "GB",
+      "id": "speedfast-gb",
+      "kind": "Calculator rate",
+      "note": "Grandfathered active source",
+      "provider": "SpeedFast",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://speedfast.co.uk/"
+    },
+    "sydneyforex-au": {
+      "configHash": "4f4c26c909da1255",
+      "country": "AU",
+      "id": "sydneyforex-au",
+      "kind": "Account deposit rate",
+      "note": "Grandfathered active source",
+      "provider": "Sydney Forex",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.sydneyforex.com.au/"
+    },
+    "unitylink-gb": {
+      "configHash": "34f7a6b8c2d210b9",
+      "country": "GB",
+      "id": "unitylink-gb",
+      "kind": "Calculator rate",
+      "note": "Grandfathered active source",
+      "provider": "UnityLink",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://unitylink.com/"
+    },
+    "universal-ae": {
+      "configHash": "6120adf4a0a28d61",
+      "currencies": [
+        "AED"
+      ],
+      "id": "universal-ae",
+      "kind": "Bank transfer rate",
+      "note": "Grandfathered active source",
+      "provider": "Universal Exchange Center",
+      "status": "approved",
+      "updatedAt": "2026-12-30T14:37:50Z",
+      "updatedBy": "anysskc-commits",
+      "url": "https://www.universalexchange.net/transfer-rates"
+    }
+  },
+  "pending": {},
+  "policy": "New provider sources and changes to existing source URLs or configurations require administrator approval before appearing publicly. Routine 30-minute refreshes from already-approved sources run automatically.",
+  "rejected": {},
+  "schema": 1,
+  "updatedAt": "2026-12-30T14:37:50Z",
+  "updatedBy": "anysskc-commits"
+}
