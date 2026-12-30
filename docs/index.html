@@ -11,7 +11,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M24 8L8 14.5l5.5 2.2L15.7 22 24 8z' fill='%235eead4'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261230mf2">
+  <link rel="stylesheet" href="styles.css?v=20261230mf3">
   <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
   <link rel="preconnect" href="https://open.er-api.com" crossorigin>
   <link rel="preconnect" href="https://api.wise.com" crossorigin>
@@ -21,17 +21,17 @@
   <meta property="og:title" content="Compare International Money Transfers | SendRate Global">
   <meta property="og:description" content="Compare international money transfers worldwide with transparent exchange rates, transfer fees and net recipient payouts.">
   <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/">
-  <script src="config.js?v=20261230mf2" defer></script>
-  <script src="data.js?v=20261230mf2" defer></script>
-  <script src="world-map.js?v=20261230mf2" defer></script>
-  <script src="fx-engine.js?v=20261230mf2" defer></script>
-  <script src="providers-db.js?v=20261230mf2" defer></script>
-  <script src="quote-engine.js?v=20261230mf2" defer></script>
-  <script src="home.js?v=20261230mf2" defer></script>
-  <link rel="stylesheet" href="theme.css?v=20261230mf2">
-  <link rel="stylesheet" href="redesign.css?v=20261230mf2">
-  <script src="redesign.js?v=20261230mf2" defer></script>
-  <script src="theme.js?v=20261230mf2"></script>
+  <script src="config.js?v=20261230mf3" defer></script>
+  <script src="data.js?v=20261230mf3" defer></script>
+  <script src="world-map.js?v=20261230mf3" defer></script>
+  <script src="fx-engine.js?v=20261230mf3" defer></script>
+  <script src="providers-db.js?v=20261230mf3" defer></script>
+  <script src="quote-engine.js?v=20261230mf3" defer></script>
+  <script src="home.js?v=20261230mf3" defer></script>
+  <link rel="stylesheet" href="theme.css?v=20261230mf3">
+  <link rel="stylesheet" href="redesign.css?v=20261230mf3">
+  <script src="redesign.js?v=20261230mf3" defer></script>
+  <script src="theme.js?v=20261230mf3"></script>
 </head>
 <body data-page="home">
   <a class="sr-only" href="#main-content">Skip to main content</a>
@@ -131,11 +131,6 @@
             </div>
           </div>
 
-          <div class="mf-calc-controls">
-            <div class="calc-cta-col">
-              <button type="button" id="go" class="btn-compare">Compare Transfers →</button>
-            </div>
-          </div>
           <div class="mf-payout-row">
             <div class="payout-filter" id="payout-filter-wrap">
               <label for="payout-filter">Recipient payout method</label>
@@ -143,6 +138,11 @@
                 <option value="all">Payout options unavailable</option>
               </select>
               <span id="payout-filter-note" class="payout-filter-note">Payout options appear when verified quotes are available for this route.</span>
+            </div>
+          </div>
+          <div class="mf-calc-controls">
+            <div class="calc-cta-col">
+              <button type="button" id="go" class="btn-compare">Compare Transfers →</button>
             </div>
           </div>
         </div>
