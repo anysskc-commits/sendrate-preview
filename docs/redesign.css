@@ -531,3 +531,8 @@ html body[data-page='home'] main #compare .hero-map svg.sr-globe { width: 100%; 
 
 /* Payout method selector is hidden when no payout options can be shown */
 html body[data-page='home'] main #compare .mf-payout-row[hidden] { display: none !important; }
+
+/* Stacked calculator cards: give the 44px swap button and its 4px ring their own space */
+@media (max-width: 1000px) {
+  html body[data-page='home'] main #compare .premium-calculator .calc-pill-bar .swap-col { height: 68px; min-height: 68px; flex: none; }
+}
