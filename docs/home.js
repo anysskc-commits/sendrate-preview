@@ -1632,7 +1632,7 @@
   ];
   var GULF_LABEL = "Published exchange rates · fees shown where the provider publishes them · not a live executable quote";
   var NO_FEE = "Fee not published, confirm with provider";
-  var gulfData = null, gulfLoading = null, gulfFailed = false, gulfRoute = null, gulfJumpCard = null, approvedSources = null;
+  var gulfData = null, gulfLoading = null, gulfFailed = false, gulfRoute = null, gulfJumpCard = null, approvedSources = null, approvalLoaded = false;
 
   function scrollToSection(node, focusNode) {
     if (!node || !node.scrollIntoView) return;
@@ -1688,7 +1688,7 @@
     var approvalReq = fetch("data/approved-sources.json", { cache: "no-cache" }).then(function (r) {
       return r.ok ? r.json() : null;
     }).then(function (reg) {
-      if (reg && reg.approved && typeof reg.approved === "object") approvedSources = reg.approved;
+      if (reg && reg.approved && typeof reg.approved === "object") { approvedSources = reg.approved; approvalLoaded = true; }
     }).catch(function () { return null; });
     gulfLoading = Promise.all([
       fetch("data/published-rates.json", { cache: "no-cache" }).then(function (r) {
@@ -1725,7 +1725,8 @@
     return route.to !== "USD" || route.tc === "US";
   }
   function isApprovedPublishedSource(e) {
-    if (!approvedSources) return true;
+    /* Fail closed: if the approval list could not be loaded, no published provider row is shown. */
+    if (!approvalLoaded || !approvedSources) return false;
     var sid = e && (e.sourceId || e.id);
     if (!sid) return false;
     var rec = approvedSources[sid];
@@ -1900,6 +1901,10 @@
 
     if (!gulfData) {
       el("p", gulfFailed ? "Provider rates could not be loaded right now. Please try again later." : "Loading provider rates…", box, "gulf-empty");
+      return;
+    }
+    if (!approvalLoaded) {
+      el("p", "Published provider rates are hidden right now because the source approval list could not be checked. Please try again later.", box, "gulf-empty");
       return;
     }
     var now = Date.now();
