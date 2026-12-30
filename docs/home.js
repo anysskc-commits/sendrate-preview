@@ -520,6 +520,14 @@
       payoutNote.hidden = false;
       payoutNote.textContent = message;
     }
+    setPayoutFilterVisible(false);
+  }
+
+  // The payout method selector is shown only when quotes disclose payout methods to choose from.
+  function setPayoutFilterVisible(visible) {
+    var wrap = $("payout-filter-wrap");
+    var row = wrap && wrap.closest ? (wrap.closest(".mf-payout-row") || wrap) : wrap;
+    if (row) row.hidden = !visible;
   }
 
   function sortItems(list, mode) {
@@ -816,6 +824,7 @@
     });
     select.value = currentPayout;
     select.disabled = available.length === 0;
+    setPayoutFilterVisible(available.length > 0);
     var note = $("payout-filter-note");
     if (note) {
       note.hidden = available.length > 0;
@@ -2156,26 +2165,6 @@
   }
   setTimeout(placeHomeThemeToggle, 0);
 
-  var copyLink = $("copy-link");
-  if (copyLink) {
-    copyLink.addEventListener("click", function () {
-      var status = $("copy-link-status");
-      function done(message) {
-        status.hidden = false;
-        status.textContent = message;
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(location.href).then(function () {
-          done("Link copied. Share it to open this transfer.");
-        }).catch(function () {
-          done("Copy the address from your browser to share this transfer.");
-        });
-      } else {
-        done("Copy the address from your browser to share this transfer.");
-      }
-    });
-  }
-
   // Relabel quotes that remain on screen after their cache lifetime expires.
   setInterval(function () {
     if (!currentList.length || !currentMeta) return;
@@ -2231,18 +2220,6 @@
       btn.setAttribute("aria-pressed", autoRefreshEnabled ? "true" : "false");
       btn.textContent = autoRefreshEnabled ? "Auto-refresh: 30m" : "Auto-refresh: Paused";
       scheduleAutoRefresh();
-    });
-  }
-
-  if ($("copy-link")) {
-    $("copy-link").addEventListener("click", function () {
-      var btn = $("copy-link");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(location.href).then(function () {
-          btn.textContent = "Link copied";
-          setTimeout(function () { btn.textContent = "Copy link"; }, 1800);
-        }).catch(function () {});
-      }
     });
   }
 

@@ -528,3 +528,6 @@ html body[data-page='home'] main #compare .hero-map svg.sr-globe { width: 100%; 
   html body[data-page='home'] main #compare .premium-calculator .calc-pair-selects > button.fx-pick-btn .fx-pick-flag { display: none; }
   html body[data-page='home'] main #compare .premium-calculator .calc-pair-selects > select:not(.fx-native-cur) { font-size: 14px; }
 }
+
+/* Payout method selector is hidden when no payout options can be shown */
+html body[data-page='home'] main #compare .mf-payout-row[hidden] { display: none !important; }

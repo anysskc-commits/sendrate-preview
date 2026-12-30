@@ -633,7 +633,7 @@
             if (isBankProv && scVal === corridor.sendCountry && tcVal === null) return true;
             if (alias === "xoom" && scVal === null && tcVal === corridor.receiveCountry && XOOM_SEND.indexOf(corridor.sendCountry) !== -1) return true;
             if (alias === "ofx" && scVal === null && tcVal === null && OFX_SEND.indexOf(corridor.sendCountry) !== -1) return true;
-            if (!isBankProv && scVal === null && tcVal === null && ["monese", "revolut", "paypal", "skrill"].indexOf(alias) !== -1) return true;
+            if (scVal === null && tcVal === null && ["monese", "revolut", "paypal", "skrill"].indexOf(alias) !== -1) return true;
             return false;
           }).sort(function (a, b) { return Number(b.receivedAmount) - Number(a.receivedAmount); });
 
