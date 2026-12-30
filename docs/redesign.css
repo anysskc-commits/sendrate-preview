@@ -536,3 +536,11 @@ html body[data-page='home'] main #compare .mf-payout-row[hidden] { display: none
 @media (max-width: 1000px) {
   html body[data-page='home'] main #compare .premium-calculator .calc-pill-bar .swap-col { height: 68px; min-height: 68px; flex: none; }
 }
+
+/* Empty route: the status line repeats the message in the empty-results card. Keep it for screen readers only. */
+html body[data-page='home'] main #compare #status.status-dup-empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Narrow phones: keep the published/fetched time on one line beside "Visit provider" */
+@media (max-width: 380px) {
+  html body[data-page='home'] main #compare #gulf-board .gulf-when time.gulf-v { white-space: nowrap; font-size: .84rem; }
+}

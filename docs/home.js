@@ -19,6 +19,17 @@
     CZ:"CZK", HU:"HUF", RO:"RON", BG:"BGN", IS:"ISK", UA:"UAH", IL:"ILS", JO:"JOD",
     TW:"TWD", MM:"MMK", KH:"KHR", LA:"LAK", MN:"MNT", UZ:"UZS", KZ:"KZT", GE:"GEL",
     TZ:"TZS", UG:"UGX", RW:"RWF", ET:"ETB", SN:"XOF", CI:"XOF", CM:"XAF", TN:"TND", DZ:"DZD",
+    // Countries and territories that share a currency already listed above (ISO 4217).
+    AD:"EUR", MC:"EUR", SM:"EUR", VA:"EUR", ME:"EUR", AX:"EUR", GF:"EUR", GP:"EUR", MQ:"EUR",
+    RE:"EUR", YT:"EUR", BL:"EUR", MF:"EUR", PM:"EUR",
+    LI:"CHF",
+    BF:"XOF", BJ:"XOF", GW:"XOF", ML:"XOF", NE:"XOF", TG:"XOF",
+    CF:"XAF", CG:"XAF", GA:"XAF", GQ:"XAF", TD:"XAF",
+    AI:"XCD", DM:"XCD", GD:"XCD", KN:"XCD", LC:"XCD", MS:"XCD", VC:"XCD",
+    AS:"USD", GU:"USD", MP:"USD", PR:"USD", VI:"USD", VG:"USD", TC:"USD", FM:"USD", MH:"USD",
+    PW:"USD", TL:"USD", BQ:"USD",
+    CK:"NZD", NU:"NZD", TK:"NZD", NR:"AUD",
+    GL:"DKK", NC:"XPF", WF:"XPF", FK:"FKP", SX:"XCG", PS:"ILS",
     UY:"UYU", PY:"PYG", BO:"BOB", EC:"USD", PA:"USD", SV:"USD", CR:"CRC", GT:"GTQ", DO:"DOP", JM:"JMD", TT:"TTD"
   };
   var POPULAR_CORRIDORS = [
@@ -694,6 +705,7 @@
     var box = $("status");
     if (!box) return;
     box.textContent = "";
+    box.classList.remove("status-dup-empty");
     var bankCount = list.filter(isBankItem).length;
     var trCount = list.length - bankCount;
     var lead = el("span", "", box, "status-chip status-chip-live");
@@ -2020,6 +2032,7 @@
     $("amount").setAttribute("aria-invalid", "false");
     if (amountError) { amountError.textContent = ""; amountError.hidden = true; }
     $("status").textContent = "Checking live provider and bank rates…";
+    $("status").classList.remove("status-dup-empty");
     $("results").setAttribute("aria-busy", "true");
 
     var req = {
@@ -2104,6 +2117,7 @@
           $("status").textContent = "Live quote service could not be reached right now. No verified remittance providers are currently available for this route.";
         } else {
           $("status").textContent = "No verified remittance providers are currently available for this route.";
+          $("status").classList.add("status-dup-empty");
         }
         var emptyBox = $("results");
         if (emptyBox) {
