@@ -21,15 +21,15 @@
   <meta property="og:title" content="Compare. Save. Send. | SendRate Global">
   <meta property="og:description" content="Get the best money transfer rates worldwide with real-time comparisons across transfer services and banks.">
   <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/">
-  <script src="config.js?v=20261229p1live" defer></script>
+  <script src="config.js?v=20261230r2" defer></script>
   <script src="data.js?v=20261229p1live" defer></script>
-  <script src="world-map.js?v=20261229b" defer></script>
+  <script src="world-map.js?v=20261230r2" defer></script>
   <script src="fx-engine.js?v=20261229p1live" defer></script>
   <script src="providers-db.js?v=20261229p1v2" defer></script>
   <script src="quote-engine.js?v=20261229p1v2" defer></script>
-  <script src="home.js?v=20261230three" defer></script>
+  <script src="home.js?v=20261230r2" defer></script>
   <link rel="stylesheet" href="theme.css?v=20261230rd">
-  <link rel="stylesheet" href="redesign.css?v=20261230rd">
+  <link rel="stylesheet" href="redesign.css?v=20261230r2">
   <script src="redesign.js?v=20261230rd" defer></script>
   <script src="theme.js?v=20261229p1live"></script>
   <script src="snapshot.js?v=20261229p1live" defer></script>
@@ -62,9 +62,8 @@
         <span class="hero-eyebrow">GLOBAL MONEY TRANSFER COMPARISON</span>
 
         <h1 class="hero-display">
-          Your money.<br>
-          <span class="hero-accent">More value.</span><br>
-          Everywhere.
+          Send Smarter.<br>
+          <span class="hero-accent">Save More.</span>
         </h1>
 
         <p class="lede">
@@ -189,8 +188,6 @@
         <span class="rd-trust-item">Free to compare · No account required</span>
       </div>
 
-      <div id="best-offer" hidden></div>
-
       <div class="fx-strip" id="fx-strip" aria-live="polite" aria-label="Universal currency conversion">
         <div class="fx-strip-head">
           <div class="fx-strip-head-left">
@@ -254,12 +251,14 @@
                 </div>
                 <div class="engine-controls">
                   <button type="button" id="refresh-quotes" class="btn-secondary btn-xs">Refresh</button>
-                  <button type="button" id="toggle-autorefresh" class="btn-secondary btn-xs" aria-pressed="true">Auto-refresh: 2m</button>
+                  <button type="button" id="toggle-autorefresh" class="btn-secondary btn-xs" aria-pressed="true">Auto-refresh: 30m</button>
                 </div>
               </div>
             </div>
           </div>
         </details>
+
+        <div id="best-offer" hidden></div>
 
         <div id="results" class="cmp-wrap" aria-busy="false"></div>
         <div id="route-empty-disclosure" class="route-disclosure-wrap" hidden></div>
@@ -400,7 +399,6 @@
         <a href="currencies.html">Currencies</a>
         <a href="countries.html">Countries</a>
         <a href="alerts.html">Rate Alerts</a>
-        <a href="dashboard.html">Dashboard</a>
         <a href="pricing.html">Pricing</a>
         <a href="methodology.html">Methodology</a>
         <a href="about.html">About</a>

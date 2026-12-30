@@ -233,3 +233,79 @@ html body[data-page='home'] main #compare #gulf-board { border-radius: 26px; }
 .rd-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 :root[data-theme="dark"] .rd-markets .compact-links a { color: var(--emerald-dark); }
 html body[data-page="home"] main #compare .cmp-table tr.cmp-row-best a.btn-row-send, html body[data-page="home"] main #compare .cmp-table tr.cmp-row-best a.btn-row-send * { color: #ffffff !important; }
+
+/* Round 2: glowing globe in the hero, drawn from the existing Natural Earth geometry. */
+html body[data-page='home'] main #compare .hero-map svg.sr-globe { width: 100%; max-width: 460px; max-height: 460px; overflow: visible; }
+.sr-globe .sr-globe-ocean { fill: url(#srGlobeOceanLight); }
+[data-theme="dark"] .sr-globe .sr-globe-ocean { fill: url(#srGlobeOceanDark); }
+.sr-globe .sr-globe-rim { fill: none; stroke: #5eead4; stroke-width: 1.6; stroke-opacity: 0.75; }
+[data-theme="dark"] .sr-globe .sr-globe-rim { stroke: #2dd4bf; stroke-opacity: 0.9; }
+.sr-globe .sr-globe-halo { opacity: 0.9; }
+[data-theme="dark"] .sr-globe .sr-globe-halo { opacity: 1; }
+.sr-globe .sr-globe-grid { fill: none; stroke: #0d7c75; stroke-opacity: 0.14; stroke-width: 0.7; }
+[data-theme="dark"] .sr-globe .sr-globe-grid { stroke: #5eead4; stroke-opacity: 0.16; }
+.sr-globe .ne-country { stroke-width: 0.6; }
+.sr-globe .sr-globe-spoke { fill: none; stroke: #0891b2; stroke-opacity: 0.45; stroke-width: 1.1; stroke-linecap: round; }
+[data-theme="dark"] .sr-globe .sr-globe-spoke { stroke: #67e8f9; stroke-opacity: 0.5; }
+.sr-globe .sr-globe-hub { fill: #06b6d4; fill-opacity: 0.85; stroke: #ffffff; stroke-width: 0.8; }
+[data-theme="dark"] .sr-globe .sr-globe-hub { fill: #5eead4; stroke: #072225; }
+.sr-globe .sr-globe-route { stroke: #0891b2; stroke-width: 2.6; stroke-dasharray: none; }
+[data-theme="dark"] .sr-globe .sr-globe-route { stroke: #5eead4; }
+.sr-globe .sr-globe-route-glow { stroke: rgba(6, 182, 212, 0.35); stroke-width: 8; }
+.sr-globe .sr-globe-pulse { fill: none; stroke: #0d7c75; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: srGlobePulse 2.8s ease-out infinite; }
+.sr-globe .sr-globe-pulse-recv { stroke: #0891b2; animation-delay: 1.2s; }
+[data-theme="dark"] .sr-globe .sr-globe-pulse { stroke: #5eead4; }
+[data-theme="dark"] .sr-globe .sr-globe-pulse-recv { stroke: #fbbf24; }
+@keyframes srGlobePulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sr-globe .sr-globe-pulse { animation: none; opacity: 0.55; } }
+@media (max-width: 760px) { html body[data-page='home'] main #compare .hero-map svg.sr-globe { max-width: 340px; max-height: 340px; } }
+
+/* Round 2: four-cell quote summary above the results table. */
+html body[data-page='home'] main #compare #best-offer { display: block; margin: 18px 0 14px; }
+html body[data-page='home'] main #compare #best-offer[hidden] { display: none; }
+#best-offer .qs-bar {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px 20px 0 0;
+  box-shadow: var(--shadow); overflow: hidden;
+}
+#best-offer .qs-cell { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; min-width: 0; border-left: 1px solid var(--line); }
+#best-offer .qs-cell:first-child { border-left: 0; }
+#best-offer .qs-label { font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+#best-offer .qs-value { font-family: Manrope, Inter, sans-serif; font-size: clamp(1.05rem, 1.6vw, 1.45rem); font-weight: 800; color: var(--ink); line-height: 1.2; overflow-wrap: anywhere; }
+#best-offer .qs-gets .qs-value { color: var(--brand-blue); }
+#best-offer .qs-sub { font-size: .8rem; color: var(--muted); line-height: 1.35; }
+#best-offer .qs-deal {
+  display: grid; grid-template-columns: minmax(180px, 1.1fr) minmax(0, 2.4fr) auto; gap: 14px 18px; align-items: center;
+  padding: 14px 18px; background: var(--elevated); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 20px 20px;
+}
+#best-offer .qs-deal-provider { display: flex; align-items: center; gap: 12px; min-width: 0; }
+#best-offer .qs-deal-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#best-offer .qs-deal-eyebrow { font-size: .74rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--brand-blue); }
+#best-offer .qs-deal .summary-title { margin: 0; font-size: 1.15rem; color: var(--ink); }
+#best-offer .qs-deal-sub { font-size: .82rem; color: var(--muted); }
+#best-offer .qs-deal-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 14px; margin: 0; }
+#best-offer .qs-fact { min-width: 0; }
+#best-offer .qs-fact dt { font-size: .74rem; font-weight: 700; color: var(--muted); margin: 0 0 2px; }
+#best-offer .qs-fact dd { margin: 0; font-size: .92rem; font-weight: 700; color: var(--ink); }
+#best-offer .qs-source { margin-top: 3px; font-size: .76rem; font-weight: 500; color: var(--muted); }
+#best-offer .qs-deal-cta .btn-gold-cta { white-space: nowrap; }
+html body[data-page='home'] main #compare .cmp-table .cmp-status { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin-top: 4px; }
+html body[data-page='home'] main #compare .cmp-table .cmp-status .cmp-quote-time { font-size: .72rem; }
+@media (max-width: 900px) {
+  #best-offer .qs-deal { grid-template-columns: 1fr; }
+  #best-offer .qs-deal-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  #best-offer .qs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #best-offer .qs-cell:nth-child(3) { border-left: 0; }
+  #best-offer .qs-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+  #best-offer .qs-cell { padding: 12px 14px; }
+}
+html body[data-page='home'] main #compare #best-offer .qs-deal .summary-title { color: var(--ink) !important; }
+#best-offer .qs-rate .qs-value { white-space: nowrap; }
+@media (max-width: 640px) { #best-offer .qs-rate .qs-value { white-space: normal; font-size: 1rem; } }
+#best-offer .qs-label { text-transform: none; }
+@media (min-width: 1001px) {
+  html body[data-page='home'] main #compare .cmp-table .provider-cell { align-items: start; }
+  html body[data-page='home'] main #compare .cmp-table .provider-cell .rank-pill { margin-top: 6px; }
+}

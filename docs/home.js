@@ -670,7 +670,7 @@
     el("span", trCount + " transfer service" + (trCount === 1 ? "" : "s") + " · " + bankCount + " bank" + (bankCount === 1 ? "" : "s"), box, "status-chip");
     el("span", "Checked " + formatTimestamp(generatedAt), box, "status-chip status-chip-muted");
     if (staleCount) {
-      el("span", "Stale quotes: these quotes were retrieved more than 5 minutes ago or are fallback data and may have changed.", box, "status-chip status-chip-stale");
+      el("span", "Stale quotes: these quotes were retrieved more than 30 minutes ago or are fallback data and may have changed.", box, "status-chip status-chip-stale");
     } else if (cachedCount) {
       el("span", "Cached quotes — saved less than 5 minutes ago", box, "status-chip status-chip-muted");
     }
@@ -705,118 +705,70 @@
       return !!(q.freshness === "stale" || q.isStale) === !!topStale;
     })[0] || null;
     var diff = nextBest ? Math.round((top.recipientGets - nextBest.recipientGets) * 100) / 100 : 0;
-
     var totalCost = typeof top.totalCost === "number" ? top.totalCost : meta.amt;
-    var amtConverted = typeof top.amountConverted === "number" ? top.amountConverted : Math.max(0, meta.amt - top.transferFee);
     var topBadge = dataStatusMeta(top);
+    var fee = typeof top.transferFee === "number" ? top.transferFee : 0;
+    var feeCur = top.feeCurrency || meta.s;
 
-    var secHead = el("div", "", box, "best-section-head");
-    var secLeft = el("div", "", secHead, "best-section-left");
-    el("span", "Best available deal", secLeft, "best-section-eyebrow");
-    el("span", flag(meta.sc) + " " + names.of(meta.sc) + " → " + flag(meta.tc) + " " + names.of(meta.tc) + " · " + num(meta.amt) + " " + meta.s, secHead, "best-section-corridor");
-
-    var banner = el("div", "", box, "summary-strip best-rate-featured");
-    var svgNS = "http://www.w3.org/2000/svg";
-    var waveWrap = el("div", "", banner, "best-wave-wrap");
-    waveWrap.setAttribute("aria-hidden", "true");
-    var waveSvg = document.createElementNS(svgNS, "svg");
-    waveSvg.setAttribute("class", "best-wave-svg");
-    waveSvg.setAttribute("viewBox", "0 0 1200 180");
-    waveSvg.setAttribute("preserveAspectRatio", "none");
-    waveSvg.setAttribute("aria-hidden", "true");
-    waveSvg.setAttribute("focusable", "false");
-    var waveBack = document.createElementNS(svgNS, "path");
-    waveBack.setAttribute("class", "best-wave-path best-wave-back");
-    waveBack.setAttribute("d", "M0,96 C180,152 360,40 580,94 C780,144 980,58 1200,104 L1200,180 L0,180 Z");
-    var waveFront = document.createElementNS(svgNS, "path");
-    waveFront.setAttribute("class", "best-wave-path best-wave-front");
-    waveFront.setAttribute("d", "M0,126 C220,76 420,162 660,116 C880,74 1040,146 1200,112 L1200,180 L0,180 Z");
-    var waveGlow = document.createElementNS(svgNS, "path");
-    waveGlow.setAttribute("class", "best-wave-line");
-    waveGlow.setAttribute("d", "M0,126 C220,76 420,162 660,116 C880,74 1040,146 1200,112");
-    waveSvg.appendChild(waveBack);
-    waveSvg.appendChild(waveFront);
-    waveSvg.appendChild(waveGlow);
-    waveWrap.appendChild(waveSvg);
-
-    // Top row: Golden BEST RATE badge on left, glowing live status pill on right
-    var headerRow = el("div", "", banner, "best-header");
-    el("span", topStale ? "★ BEST SAVED QUOTE" : "★ BEST PAYOUT", headerRow, "badge-best-rate");
-    var statusPill = el("span", "", headerRow, "best-status-pill");
-    el("span", "", statusPill, "live-dot");
-    el("span", topBadge.label, statusPill);
-
-    // Main 4-part horizontal centerpiece matching Option 2
-    var bodyRow = el("div", "", banner, "best-body");
-
-    // 1. Provider branding (left)
-    var provCol = el("div", "", bodyRow, "best-provider");
-    provCol.appendChild(makeAvatar(top.name, top.logos, top.alias));
-    var provTitles = el("div", "", provCol, "best-provider-titles");
-    el("h2", top.name, provTitles, "summary-title");
-    el("p", topStale ? "Saved quote — confirm with provider" : "Highest verified payout", provTitles, "best-provider-sub");
-
-    // 2. Large recipient payout (center)
-    var payoutCol = el("div", "", bodyRow, "best-payout-col");
-    el("div", "Recipient receives", payoutCol, "summary-payout-label");
-    el("div", money(top.recipientGets, meta.t) + " " + meta.t, payoutCol, "summary-payout");
-    if (nextBest && diff > 0.01) {
-      el("div", "Saves " + money(diff, meta.t) + " " + meta.t + " vs next-best offer (" + nextBest.name + ")", payoutCol, "summary-diff");
+    // Four summary cells, all describing the same best verified quote.
+    var bar = el("div", "", box, "qs-bar");
+    bar.setAttribute("data-provider", top.providerId || top.alias || "");
+    function cell(label, value, sub, cls) {
+      var c = el("div", "", bar, "qs-cell " + cls);
+      el("span", label, c, "qs-label");
+      el("strong", value, c, "qs-value");
+      if (sub) el("span", sub, c, "qs-sub");
+      return c;
     }
+    cell("You send", num(meta.amt) + " " + meta.s, names.of(meta.sc) + " → " + names.of(meta.tc), "qs-send");
+    var gets = cell("Recipient gets", money(top.recipientGets, meta.t) + " " + meta.t, "", "qs-gets");
+    if (nextBest && diff > 0.01) {
+      el("span", "Saves " + money(diff, meta.t) + " " + meta.t + " vs next-best offer (" + nextBest.name + ")", gets, "summary-diff qs-sub");
+    }
+    cell("Exchange rate", "1 " + meta.s + " = " + num(top.exchangeRate) + " " + meta.t, top.name + " rate", "qs-rate");
+    var feeText = num(fee) + " " + feeCur;
+    var feePct = feeCur === meta.s && meta.amt > 0 ? " (" + (Math.round(fee / meta.amt * 10000) / 100) + "%)" : "";
+    cell("Total fees", feeText + feePct, fee <= 0 ? "Transfer fee: none upfront" : "Transfer fee", "qs-fees");
 
-    // 3. Exchange rate, fee & delivery time (mid-right)
-    var metaCol = el("div", "", bodyRow, "best-meta-col");
-    var bestSpeed = deliveryText(top);
-    el("div", topStale ? "Saved transfer provider" : (top.freshness === "live" || top.freshness === "cached" ? "Transfer provider · ✓ Verified quote" : "Transfer provider"), provTitles, "best-provider-label");
-    provTitles.insertBefore(provTitles.lastChild, provTitles.firstChild);
+    // Best-deal details for that same quote: provider, delivery, payout method, source, time and CTA.
+    var deal = el("div", "", box, "qs-deal");
+    var prov = el("div", "", deal, "qs-deal-provider");
+    prov.appendChild(makeAvatar(top.name, top.logos, top.alias));
+    var pt = el("div", "", prov, "qs-deal-titles");
+    el("span", topStale ? "★ Best saved quote" : "★ Best payout", pt, "qs-deal-eyebrow");
+    el("h2", top.name, pt, "summary-title");
+    el("span", topStale ? "Saved quote — confirm with provider" : "Verified quote · highest payout", pt, "qs-deal-sub");
 
-    var metrics = [
-      { label: "Exchange rate", value: "1 " + meta.s + " = " + num(top.exchangeRate) + " " + meta.t, note: topBadge.label, cls: "best-meta-rate" },
-      { label: "Transfer fee", value: num(top.transferFee) + " " + top.feeCurrency, note: "Fee: " + num(top.transferFee) + " " + top.feeCurrency, cls: "best-meta-line" },
-      { label: "Estimated delivery", value: bestSpeed, note: "Delivery: " + bestSpeed, cls: "best-meta-line" },
-      { label: "Payout method", value: methodText(top), note: "Recipient payout method: " + methodText(top), cls: "best-meta-line" }
-    ];
-    metrics.forEach(function (m, index) {
-      var cell = el("div", "", metaCol, "best-metric");
-      el("span", m.label, cell, "best-metric-label");
-      var val = el("div", m.value, cell, m.cls);
-      if (index === 0) el("span", m.note, cell, "best-metric-note");
-      if (index === 1) el("span", "Converted: " + num(amtConverted) + " " + meta.s, cell, "best-metric-note");
-      if (index === 2) el("span", "Provider delivery estimate", cell, "best-metric-note");
-      if (index === 3) el("span", methodText(top) === "Not disclosed" ? "Confirm with the provider" : "Disclosed by provider", cell, "best-metric-note");
-    });
+    var facts = el("dl", "", deal, "qs-deal-facts");
+    function fact(label, value) {
+      var d = el("div", "", facts, "qs-fact");
+      el("dt", label, d);
+      el("dd", value, d);
+    }
+    fact("Estimated delivery", deliveryText(top));
+    fact("Payout method", methodText(top));
+    fact("Total cost", num(totalCost) + " " + meta.s);
+    var st = el("div", "", facts, "qs-fact qs-fact-status");
+    el("dt", "Quote status", st);
+    var dd = el("dd", "", st);
+    el("span", topBadge.label, dd, topBadge.cls);
+    var src = el("div", "", dd, "qs-source");
+    el("span", (top.source || "Quote source") + " · ", src);
+    makeTime(top, src, "Quote: ");
 
-    // 4. Prominent golden Send Money CTA (far right)
-    var ctaCol = el("div", "", bodyRow, "best-cta-col");
+    var cta = el("div", "", deal, "qs-deal-cta");
     var bestUrl = officialLink(top);
     if (bestUrl) {
-      var link = el("a", "", ctaCol, "btn-gold-cta");
+      var link = el("a", "", cta, "btn-gold-cta");
       el("span", "Continue to provider", link);
       el("span", "→", link, "cta-arrow");
       link.href = bestUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.setAttribute("aria-label", "Continue to provider: " + top.name);
+    } else {
+      el("span", "Official link unavailable", cta, "summary-sub");
     }
-    else {
-      el("span", "Official link unavailable", ctaCol, "summary-sub");
-    }
-    var bestTime = el("div", "", ctaCol, "summary-sub best-time");
-    el("span", (top.source || "Quote source") + " · ", bestTime);
-    makeTime(top, bestTime, "Quote: ");
-
-    // Supporting cost breakdown
-    var breakdown = el("div", "", banner, "calc-breakdown");
-    var items = [
-      { label: "You send", val: num(meta.amt) + " " + meta.s, sub: names.of(meta.sc) + " → " + names.of(meta.tc) },
-      { label: "Total cost", val: num(totalCost) + " " + meta.s, sub: "Transfer fee: " + num(top.transferFee) + " " + top.feeCurrency }
-    ];
-    items.forEach(function (it) {
-      var cell = el("div", "", breakdown, "breakdown-item");
-      el("span", it.label, cell, "breakdown-label");
-      el("strong", it.val, cell, "breakdown-val");
-      el("span", it.sub, cell, "breakdown-sub");
-    });
   }
   function syncPayoutFilter() {
     var select = $("payout-filter");
@@ -881,7 +833,7 @@
     caption.id = "comparison-caption";
     var thead = el("thead", "", table);
     var hr = el("tr", "", thead);
-    ["Provider", "Exchange rate", "Transfer fee", "Recipient payout", "Delivery & payout method", "Quote status", "Action"].forEach(function (label) {
+    ["Provider", "Recipient gets", "Fees", "Exchange rate", "Delivery time", "Action"].forEach(function (label) {
       var th = el("th", label, hr);
       th.scope = "col";
     });
@@ -917,7 +869,7 @@
 
       // 3. Transfer Fee / Service charge
       var tdFee = el("td", "", tr, "cmp-num cmp-cell-fee");
-      tdFee.setAttribute("data-label", "Transfer fee");
+      tdFee.setAttribute("data-label", "Fees");
       if (item.transferFee <= 0) {
         el("span", "0 " + item.feeCurrency, tdFee, "fee-main fee-free");
         el("span", "No upfront fee", tdFee, "fee-sub");
@@ -928,7 +880,7 @@
 
       // 4. Recipient payout + savings delta vs best
       var tdGets = el("td", "", tr, "cmp-cell-payout");
-      tdGets.setAttribute("data-label", "Recipient payout");
+      tdGets.setAttribute("data-label", "Recipient gets");
       el("strong", money(item.recipientGets, meta.t) + " " + meta.t, tdGets, "payout-amount");
       if (isBest) {
         el("span", "★ Highest payout", tdGets, "best-tag");
@@ -949,10 +901,10 @@
       var tdMethod = el("span", "", tdSpeed, "cmp-method");
       el("span", "Payout: ", tdMethod, "cmp-method-label");
       el("span", methodText(item), tdMethod);
-      tdSpeed.setAttribute("data-label", "Delivery & payout method");
+      tdSpeed.setAttribute("data-label", "Delivery time");
 
       // 6. Data Status
-      var tdStatus = el("td", "", tr, "cmp-status");
+      var tdStatus = el("span", "", pInfo, "cmp-status");
       tdStatus.setAttribute("data-label", "Quote status");
       var stMeta = dataStatusMeta(item);
       el("span", stMeta.label, tdStatus, stMeta.cls);
@@ -978,12 +930,15 @@
       toggle.setAttribute("aria-controls", "quote-detail-" + idx);
       toggle.setAttribute("aria-label", "Details for " + item.name);
 
+      // Mockup column order: Provider, Recipient gets, Fees, Exchange rate, Delivery time, Action.
+      [tdProv, tdGets, tdFee, tdRate, tdSpeed, tdUpd].forEach(function (cell) { tr.appendChild(cell); });
+
       // Expandable detail row
       var detailTr = el("tr", "", tbody, "cmp-detail-row");
       detailTr.hidden = true;
       detailTr.id = "quote-detail-" + idx;
       var detailTd = el("td", "", detailTr);
-      detailTd.colSpan = 7;
+      detailTd.colSpan = 6;
 
       var dCard = el("div", "", detailTd, "detail-card");
       var dGrid = el("div", "", dCard, "detail-grid");
@@ -1210,7 +1165,7 @@
       clearInterval(autoRefreshTimer);
       autoRefreshTimer = null;
     }
-    var ms = Number(CFG.autoRefreshMs) || 120000;
+    var ms = Number(CFG.autoRefreshMs) || 1800000;
     if (!autoRefreshEnabled || ms < 60000) return;
     autoRefreshTimer = setInterval(function () {
       if (!document.hidden) compare(true);
@@ -1864,7 +1819,7 @@
     var h = el("h2", route.legacy ? "Gulf → Nepal provider rates" : "Published provider rates", head, "gulf-title");
     h.id = "gulf-board-title";
     el("p", GULF_LABEL, box, "gulf-label");
-    el("p", "Rates refresh about every 4 hours. Where a fee is published, it is deducted from your " + fmtConverted(route.amt, cur) +
+    el("p", "Rates refresh about every 30 minutes. Where a fee is published, it is deducted from your " + fmtConverted(route.amt, cur) +
       " and the rest is converted at the published rate.", box, "gulf-meta");
 
     if (!gulfData) {
@@ -2146,7 +2101,8 @@
     var changed = false;
     currentList = currentList.map(function (q) {
       var base = q.cachedAt || q.retrievedAt;
-      var ttl = (Number(q.cacheTtlSeconds) || 300) * 1000;
+      // Quotes stay current on screen until the 30-minute auto refresh; only older quotes are labelled stale.
+      var ttl = Math.max((Number(q.cacheTtlSeconds) || 300) * 1000, 30 * 60 * 1000);
       if (base && q.freshness !== "stale" && Date.now() - Date.parse(base) > ttl) {
         changed = true;
         return Object.assign({}, q, { freshness: "stale", isStale: true });
@@ -2192,7 +2148,7 @@
       autoRefreshEnabled = !autoRefreshEnabled;
       var btn = $("toggle-autorefresh");
       btn.setAttribute("aria-pressed", autoRefreshEnabled ? "true" : "false");
-      btn.textContent = autoRefreshEnabled ? "Auto-refresh: 2m" : "Auto-refresh: Paused";
+      btn.textContent = autoRefreshEnabled ? "Auto-refresh: 30m" : "Auto-refresh: Paused";
       scheduleAutoRefresh();
     });
   }

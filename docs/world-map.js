@@ -114,5 +114,289 @@ window.SENDRATE_MAP = (function () {
     }
   }
 
-  return { render: render, hasCountry: function (iso) { return !!COUNTRIES[iso]; } };
+
+  /* ===== Glowing orthographic globe drawn from the same Natural Earth geometry ===== */
+  var R = 200, CX = 260, CY = 250, VIEW = 520;
+  var parsed = null;
+
+  function parseRings(d) {
+    var toks = d.match(/[MlZ]|-?\d+(?:\.\d+)?/g) || [];
+    var rings = [], ring = null, x = 0, y = 0, i = 0;
+    while (i < toks.length) {
+      var t = toks[i];
+      if (t === "M") { x = +toks[i + 1]; y = +toks[i + 2]; ring = [[x, y]]; rings.push(ring); i += 3; }
+      else if (t === "l") { x += +toks[i + 1]; y += +toks[i + 2]; ring.push([x, y]); i += 3; }
+      else i += 1;
+    }
+    return rings.filter(function (r) { return r.length > 2; });
+  }
+
+  function lonLat(p) { return [(p[0] / 800) * 360 - 180, 90 - (p[1] / 400) * 180]; }
+
+  function toVec(lon, lat) {
+    var a = lon * Math.PI / 180, b = lat * Math.PI / 180;
+    return [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)];
+  }
+
+  function geometry() {
+    if (parsed) return parsed;
+    parsed = {};
+    Object.keys(COUNTRIES).forEach(function (iso) {
+      parsed[iso] = parseRings(COUNTRIES[iso]).map(function (ring) {
+        var out = [];
+        for (var i = 0; i < ring.length; i++) {
+          var a = lonLat(ring[i]);
+          out.push(a);
+          var b = lonLat(ring[(i + 1) % ring.length]);
+          var steps = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) / 3);
+          for (var k = 1; k < steps; k++) {
+            out.push([a[0] + (b[0] - a[0]) * k / steps, a[1] + (b[1] - a[1]) * k / steps]);
+          }
+        }
+        return out.map(function (ll) { return toVec(ll[0], ll[1]); });
+      });
+    });
+    return parsed;
+  }
+
+  function centroidVec(iso) {
+    var c = CENTROIDS[iso];
+    if (!c) return null;
+    var ll = lonLat(c);
+    return toVec(ll[0], ll[1]);
+  }
+
+  function viewFor(fromIso, toIso) {
+    var a = centroidVec(fromIso), b = centroidVec(toIso);
+    var v;
+    if (a && b) {
+      v = [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+      if (Math.hypot(v[0], v[1], v[2]) < 0.2) v = [-(a[1]), a[0], 0.3];
+    } else v = a || b || toVec(20, 20);
+    var lon = Math.atan2(v[1], v[0]) * 180 / Math.PI;
+    var lat = Math.atan2(v[2], Math.hypot(v[0], v[1])) * 180 / Math.PI;
+    lat = Math.max(-20, Math.min(28, lat * 0.5 + 8));
+    return { lon: lon, lat: lat };
+  }
+
+  function projector(view) {
+    var l0 = view.lon * Math.PI / 180, p0 = view.lat * Math.PI / 180;
+    var sl = Math.sin(l0), cl = Math.cos(l0), sp = Math.sin(p0), cp = Math.cos(p0);
+    return function (v) {
+      var x = v[0] * cl + v[1] * sl;
+      var y = -v[0] * sl + v[1] * cl;
+      var z = v[2];
+      var sx = y;
+      var sy = cp * z - sp * x;
+      var depth = sp * z + cp * x;
+      return [CX + R * sx, CY - R * sy, depth];
+    };
+  }
+
+  function fmt(n) { return Math.round(n * 10) / 10; }
+
+  function clipRing(pts) {
+    var out = [];
+    var n = pts.length;
+    for (var i = 0; i < n; i++) {
+      var a = pts[i], b = pts[(i + 1) % n];
+      var ain = a[2] >= 0, bin = b[2] >= 0;
+      if (ain) out.push(a);
+      if (ain !== bin) {
+        var t = a[2] / (a[2] - b[2]);
+        var ix = a[0] + (b[0] - a[0]) * t, iy = a[1] + (b[1] - a[1]) * t;
+        var len = Math.hypot(ix - CX, iy - CY) || 1;
+        out.push([CX + (ix - CX) / len * R, CY + (iy - CY) / len * R, 0, true]);
+      }
+    }
+    return out;
+  }
+
+  function ringPath(pts) {
+    if (pts.length < 3) return "";
+    var d = "M" + fmt(pts[0][0]) + " " + fmt(pts[0][1]);
+    for (var i = 1; i <= pts.length; i++) {
+      var p = pts[i % pts.length], prev = pts[i - 1];
+      if (p[3] && prev[3]) {
+        var a1 = Math.atan2(prev[1] - CY, prev[0] - CX), a2 = Math.atan2(p[1] - CY, p[0] - CX);
+        var delta = a2 - a1;
+        while (delta > Math.PI) delta -= 2 * Math.PI;
+        while (delta < -Math.PI) delta += 2 * Math.PI;
+        d += "A" + R + " " + R + " 0 0 " + (delta > 0 ? 1 : 0) + " " + fmt(p[0]) + " " + fmt(p[1]);
+      } else {
+        d += "L" + fmt(p[0]) + " " + fmt(p[1]);
+      }
+    }
+    return d + "Z";
+  }
+
+  function arcPoints(a, b, lift) {
+    var dot = Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
+    var om = Math.acos(dot);
+    var pts = [];
+    for (var i = 0; i <= 48; i++) {
+      var t = i / 48, v;
+      if (om < 1e-6) v = a;
+      else {
+        var s1 = Math.sin((1 - t) * om) / Math.sin(om), s2 = Math.sin(t * om) / Math.sin(om);
+        v = [a[0] * s1 + b[0] * s2, a[1] * s1 + b[1] * s2, a[2] * s1 + b[2] * s2];
+      }
+      var h = 1 + lift * Math.sin(Math.PI * t);
+      pts.push([v[0] * h, v[1] * h, v[2] * h]);
+    }
+    return pts;
+  }
+
+  function projectArc(project, a, b, lift) {
+    var pts = arcPoints(a, b, lift).map(project);
+    var parts = [], cur = [];
+    pts.forEach(function (p) {
+      if (p[2] >= -0.02) cur.push(p);
+      else { if (cur.length > 1) parts.push(cur); cur = []; }
+    });
+    if (cur.length > 1) parts.push(cur);
+    return parts.map(function (seg) {
+      return "M" + seg.map(function (p) { return fmt(p[0]) + " " + fmt(p[1]); }).join("L");
+    }).join("");
+  }
+
+  function graticule(project) {
+    var d = "";
+    var lon, lat, pts, i;
+    for (lon = -180; lon < 180; lon += 30) {
+      pts = [];
+      for (lat = -90; lat <= 90; lat += 3) pts.push(toVec(lon, lat));
+      d += lineParts(pts.map(project));
+    }
+    for (lat = -60; lat <= 60; lat += 30) {
+      pts = [];
+      for (lon = -180; lon <= 180; lon += 3) pts.push(toVec(lon, lat));
+      d += lineParts(pts.map(project));
+    }
+    return d;
+  }
+
+  function lineParts(pts) {
+    var d = "", open = false;
+    pts.forEach(function (p) {
+      if (p[2] >= 0) { d += (open ? "L" : "M") + fmt(p[0]) + " " + fmt(p[1]); open = true; }
+      else open = false;
+    });
+    return d;
+  }
+
+  function initGlobe(container) {
+    if (!container || container._srGlobeReady) return;
+    container.textContent = "";
+    var svg = svgEl("svg", {
+      "class": "ne-world-map sr-globe",
+      viewBox: "0 0 " + VIEW + " " + VIEW,
+      preserveAspectRatio: "xMidYMid meet",
+      role: "img",
+      "aria-label": "Glowing globe showing international money transfer connections"
+    }, container);
+    var defs = svgEl("defs", null, svg);
+    function radial(id, stops) {
+      var g = svgEl("radialGradient", { id: id, cx: "38%", cy: "32%", r: "72%" }, defs);
+      stops.forEach(function (s) { svgEl("stop", { offset: s[0], "stop-color": s[1], "stop-opacity": s[2] }, g); });
+    }
+    radial("srGlobeOceanLight", [["0%", "#f4fffb", 1], ["55%", "#d9f3ea", 1], ["100%", "#a9ddd0", 1]]);
+    radial("srGlobeOceanDark", [["0%", "#155e63", 1], ["55%", "#0b3a3f", 1], ["100%", "#052023", 1]]);
+    var halo = svgEl("radialGradient", { id: "srGlobeHalo", cx: "50%", cy: "50%", r: "50%" }, defs);
+    svgEl("stop", { offset: "72%", "stop-color": "#2dd4bf", "stop-opacity": 0 }, halo);
+    svgEl("stop", { offset: "84%", "stop-color": "#2dd4bf", "stop-opacity": 0.28 }, halo);
+    svgEl("stop", { offset: "100%", "stop-color": "#06b6d4", "stop-opacity": 0 }, halo);
+    var glow = svgEl("filter", { id: "srGlobeGlow", x: "-40%", y: "-40%", width: "180%", height: "180%" }, defs);
+    svgEl("feGaussianBlur", { stdDeviation: "3.2", result: "b" }, glow);
+    var merge = svgEl("feMerge", null, glow);
+    svgEl("feMergeNode", { "in": "b" }, merge);
+    svgEl("feMergeNode", { "in": "SourceGraphic" }, merge);
+    var clip = svgEl("clipPath", { id: "srGlobeClip" }, defs);
+    svgEl("circle", { cx: CX, cy: CY, r: R }, clip);
+
+    svgEl("circle", { cx: CX, cy: CY, r: R + 52, "class": "sr-globe-halo", fill: "url(#srGlobeHalo)" }, svg);
+    svgEl("circle", { cx: CX, cy: CY, r: R, "class": "sr-globe-ocean" }, svg);
+    var gSphere = svgEl("g", { "clip-path": "url(#srGlobeClip)" }, svg);
+    var grat = svgEl("path", { "class": "sr-globe-grid" }, gSphere);
+    var gLand = svgEl("g", { "class": "ne-countries" }, gSphere);
+    var pathMap = {};
+    Object.keys(COUNTRIES).forEach(function (iso) {
+      pathMap[iso] = svgEl("path", { "data-iso": iso, "class": "ne-country" }, gLand);
+    });
+    svgEl("circle", { cx: CX, cy: CY, r: R, "class": "sr-globe-rim" }, svg);
+    var gNet = svgEl("g", { "class": "ne-network", "aria-hidden": "true" }, svg);
+    var gOverlay = svgEl("g", { "class": "ne-overlay" }, svg);
+
+    container._srGlobeReady = true;
+    container._srSvg = svg;
+    container._srPaths = pathMap;
+    container._srNet = gNet;
+    container._srOverlay = gOverlay;
+    container._srGrid = grat;
+  }
+
+  var GLOBE_HUBS = ["US", "CA", "MX", "BR", "GB", "DE", "AE", "IN", "NP", "SG", "PH", "AU", "JP", "KR", "NG", "KE", "ZA"];
+
+  function renderGlobe(container, fromIso, toIso, fromLabel, toLabel) {
+    if (!container) return;
+    initGlobe(container);
+    var paths = container._srPaths, net = container._srNet, overlay = container._srOverlay, svg = container._srSvg;
+    var geo = geometry();
+    var view = viewFor(fromIso, toIso);
+    var project = projector(view);
+    container._srGrid.setAttribute("d", graticule(project));
+
+    Object.keys(paths).forEach(function (iso) {
+      var d = geo[iso].map(function (ring) { return ringPath(clipRing(ring.map(project))); }).join("");
+      var cls = "ne-country";
+      if (iso === fromIso) cls += " ne-country-send";
+      else if (iso === toIso) cls += " ne-country-recv";
+      paths[iso].setAttribute("d", d);
+      paths[iso].setAttribute("class", cls);
+      paths[iso].style.display = d ? "" : "none";
+    });
+    if (paths[fromIso]) paths[fromIso].parentNode.appendChild(paths[fromIso]);
+    if (paths[toIso] && toIso !== fromIso) paths[toIso].parentNode.appendChild(paths[toIso]);
+
+    net.textContent = "";
+    overlay.textContent = "";
+    if (fromLabel && toLabel) svg.setAttribute("aria-label", "Glowing globe with transfer connections from " + fromLabel + " to " + toLabel);
+
+    var a = centroidVec(fromIso), b = centroidVec(toIso);
+    if (a) {
+      var spokes = 0;
+      GLOBE_HUBS.forEach(function (dst) {
+        if (spokes >= 9 || dst === fromIso || dst === toIso) return;
+        var v = centroidVec(dst);
+        if (!v) return;
+        var d = projectArc(project, a, v, 0.16);
+        if (!d || project(v)[2] < 0.05) return;
+        var outside = arcPoints(a, v, 0.16).map(project).some(function (q) {
+          return Math.hypot(q[0] - CX, q[1] - CY) > R + 14;
+        });
+        if (outside) return;
+        spokes++;
+        svgEl("path", { d: d, "class": "sr-globe-spoke", "data-spoke": fromIso + "-" + dst }, net);
+        var p = project(v);
+        if (p[2] >= 0) svgEl("circle", { cx: fmt(p[0]), cy: fmt(p[1]), r: 3, "class": "sr-globe-hub" }, net);
+      });
+    }
+    if (a && b) {
+      var arcD = projectArc(project, a, b, 0.28);
+      if (arcD) {
+        svgEl("path", { d: arcD, "class": "ne-route-glow sr-globe-route-glow" }, overlay);
+        svgEl("path", { d: arcD, "class": "ne-route-arc sr-globe-route", filter: "url(#srGlobeGlow)" }, overlay);
+      }
+      [[a, "send"], [b, "recv"]].forEach(function (pair) {
+        var p = project(pair[0]);
+        if (p[2] < -0.02) return;
+        var g = svgEl("g", { "class": "ne-pin ne-pin-" + pair[1] + " sr-globe-pin", transform: "translate(" + fmt(p[0]) + "," + fmt(p[1]) + ")" }, overlay);
+        svgEl("circle", { r: 13, "class": "sr-globe-pulse sr-globe-pulse-" + pair[1] }, g);
+        svgEl("circle", { r: 8, "class": "ne-pin-ring" }, g);
+        svgEl("circle", { r: 4.4, "class": "ne-pin-core" }, g);
+      });
+    }
+  }
+
+  return { render: renderGlobe, renderFlat: render, hasCountry: function (iso) { return !!COUNTRIES[iso]; } };
 })();
