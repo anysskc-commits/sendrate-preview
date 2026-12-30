@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-30T01:50:37Z",
+  "refreshHours": 4,
+  "staleAfterHours": 12,
+  "hideAfterHours": 48,
+  "disclaimer": "Published exchange rates · fees not included · not a live executable quote",
+  "reference": {
+    "name": "Nepal Rastra Bank",
+    "basis": "Official buy rate",
+    "sourceUrl": "https://www.nrb.org.np/forex/",
+    "status": "ok",
+    "fetchedAt": "2026-12-30T01:50:37Z",
+    "rates": {
+      "SAR": {
+        "rate": 39.81,
+        "buy": 39.81,
+        "sell": 39.97,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
+      },
+      "QAR": {
+        "rate": 40.99,
+        "buy": 40.99,
+        "sell": 41.15,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
+      },
+      "AED": {
+        "rate": 40.68,
+        "buy": 40.68,
+        "sell": 40.84,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
+      },
+      "KWD": {
+        "rate": 481.69,
+        "buy": 481.69,
+        "sell": 483.62,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
+      },
+      "BHD": {
+        "rate": 396.29,
+        "buy": 396.29,
+        "sell": 397.88,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
+      },
+      "OMR": {
+        "rate": 388.1,
+        "buy": 388.1,
+        "sell": 389.66,
+        "date": "2026-12-30",
+        "publishedOn": "2026-12-30 00:00:47"
+      }
+    }
+  },
+  "countries": {
+    "QA": {
+      "name": "Qatar",
+      "currency": "QAR",
+      "sources": 5
+    },
+    "AE": {
+      "name": "United Arab Emirates",
+      "currency": "AED",
+      "sources": 9
+    },
+    "SA": {
+      "name": "Saudi Arabia",
+      "currency": "SAR",
+      "sources": 0
+    },
+    "KW": {
+      "name": "Kuwait",
+      "currency": "KWD",
+      "sources": 2
+    },
+    "OM": {
+      "name": "Oman",
+      "currency": "OMR",
+      "sources": 2
+    },
+    "BH": {
+      "name": "Bahrain",
+      "currency": "BHD",
+      "sources": 1
+    }
+  },
+  "providers": [
+    {
+      "id": "global-exchange-qa",
+      "provider": "Global Exchange",
+      "country": "QA",
+      "currency": "QAR",
+      "rateType": "Published exchange rate",
+      "sourceUrl": "https://www.globalexchange.com.qa/",
+      "fee": null,
+      "rate": 40.93,
+      "publishedAt": "2026-12-29T05:00:00Z",
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "national-exchange-qa",
+      "provider": "National Exchange",
+      "country": "QA",
+      "currency": "QAR",
+      "rateType": "Transfer rate",
+      "sourceUrl": "https://nationalexchangeqatar.com/",
+      "fee": null,
+      "rate": 40.87,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:38:23Z",
+      "status": "stale",
+      "rankable": true
+    },
+    {
+      "id": "city-exchange-qa",
+      "provider": "City Exchange",
+      "country": "QA",
+      "currency": "QAR",
+      "rateType": "Remittance rate",
+      "sourceUrl": "https://cityexchange.qa/currency_rate",
+      "fee": null,
+      "rate": 40.97,
+      "publishedAt": "2026-12-29T10:01:12Z",
+      "fetchedAt": "2026-12-30T01:38:23Z",
+      "status": "stale",
+      "rankable": true
+    },
+    {
+      "id": "al-zaman-qa",
+      "provider": "Al Zaman Exchange",
+      "country": "QA",
+      "currency": "QAR",
+      "rateType": "TT sell rate",
+      "sourceUrl": "https://alzamanexchange.com.qa/live-currency-rates/",
+      "fee": null,
+      "rate": 40.61,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "ime-qar",
+      "provider": "IME Remit",
+      "country": "QA",
+      "currency": "QAR",
+      "rateType": "Remittance rate",
+      "sourceUrl": "https://imeremit.com.np/exchange-rate/",
+      "fee": null,
+      "rate": 41.0,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "ime-aed",
+      "provider": "IME Remit",
+      "country": "AE",
+      "currency": "AED",
+      "rateType": "Remittance rate",
+      "sourceUrl": "https://imeremit.com.np/exchange-rate/",
+      "fee": null,
+      "rate": 40.67,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "ime-kwd",
+      "provider": "IME Remit",
+      "country": "KW",
+      "currency": "KWD",
+      "rateType": "Remittance rate",
+      "sourceUrl": "https://imeremit.com.np/exchange-rate/",
+      "fee": null,
+      "rate": 488.68,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "ime-bhd",
+      "provider": "IME Remit",
+      "country": "BH",
+      "currency": "BHD",
+      "rateType": "Remittance rate",
+      "sourceUrl": "https://imeremit.com.np/exchange-rate/",
+      "fee": null,
+      "rate": 396.23,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "federal-ae",
+      "provider": "Federal Exchange",
+      "country": "AE",
+      "currency": "AED",
+      "rateType": "Money transfer rate",
+      "sourceUrl": "https://federalexchange.ae/",
+      "fee": null,
+      "rate": 40.71,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:38:23Z",
+      "status": "stale",
+      "rankable": true
+    },
+    {
+      "id": "sharaf-ae",
+      "provider": "Sharaf Exchange",
+      "country": "AE",
+      "currency": "AED",
+      "rateType": "Published exchange rate",
+      "sourceUrl": "https://www.sharafexchange.ae/",
+      "fee": null,
+      "rate": 40.65,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "multinet-ae",
+      "provider": "Multinet Trust Exchange",
+      "country": "AE",
+      "currency": "AED",
+      "rateType": "T.T rate",
+      "sourceUrl": "https://www.multinettrust.com/rates/",
+      "fee": null,
+      "rate": 40.77,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "progoti-ae",
+      "provider": "Progoti Exchange",
+      "country": "AE",
+      "currency": "AED",
+      "rateType": "Bank transfer rate",
+      "sourceUrl": "https://www.progotiexchange.com/",
+      "fee": null,
+      "rate": 40.48,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "hadi-ae",
+      "provider": "Hadi Express Exchange",
+      "country": "AE",
+      "currency": "AED",
+      "rateType": "Money transfer rate",
+      "sourceUrl": "https://hadiexchange.ae/",
+      "fee": null,
+      "rate": 40.35,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "onyx-ae",
+      "provider": "Onyx Exchange",
+      "country": "AE",
+      "currency": "AED",
+      "rateType": "Transfer rate",
+      "sourceUrl": "https://onyx-exchange.com/",
+      "fee": null,
+      "rate": 40.5,
+      "publishedAt": null,
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "orient-ae",
+      "provider": "Orient Exchange",
+      "country": "AE",
+      "currency": "AED",
+      "rateType": "Transfer rate",
+      "sourceUrl": "https://www.orientexchange.com/Orient/CurrencyRates",
+      "fee": null,
+      "rate": 40.67,
+      "publishedAt": "2026-12-29T10:33:00Z",
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "universal-ae",
+      "provider": "Universal Exchange Center",
+      "country": "AE",
+      "currency": "AED",
+      "rateType": "Bank transfer rate",
+      "sourceUrl": "https://www.universalexchange.net/transfer-rates",
+      "fee": null,
+      "rate": 40.65,
+      "publishedAt": "2026-12-29T14:49:40Z",
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "kbe-kw",
+      "provider": "Kuwait Bahrain Exchange (KBE)",
+      "country": "KW",
+      "currency": "KWD",
+      "rateType": "Transfer rate",
+      "sourceUrl": "https://kbe.com.kw/currencyrate.php",
+      "fee": null,
+      "rate": 472.0098,
+      "publishedAt": "2026-12-29T18:00:00Z",
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "pk-om",
+      "provider": "Purshottam Kanji Exchange",
+      "country": "OM",
+      "currency": "OMR",
+      "rateType": "Remittance TT rate",
+      "sourceUrl": "https://www.pkexchange.com.om/rates/",
+      "fee": null,
+      "rate": 387.0,
+      "publishedAt": "2026-12-30",
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    },
+    {
+      "id": "ajx-om",
+      "provider": "Al Jadeed Exchange",
+      "country": "OM",
+      "currency": "OMR",
+      "rateType": "TT rate",
+      "sourceUrl": "https://aljadeedexchange.com.om/rate",
+      "fee": null,
+      "rate": 387.0,
+      "publishedAt": "2026-12-29T11:06:23Z",
+      "fetchedAt": "2026-12-30T01:50:37Z",
+      "status": "ok",
+      "rankable": true
+    }
+  ]
+}

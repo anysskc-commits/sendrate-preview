@@ -9,16 +9,18 @@
   <title>USD to CNY: US dollar to Chinese yuan rate | SendRate</title>
   <meta name="description" content="Daily reference rate from US dollar to Chinese yuan, with a 30-day range and common amounts.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='%235eead4' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261230rd">
   <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
   <link rel="canonical" href="https://anysskc-commits.github.io/sendrate-global/usd-to-cny.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="USD to CNY: US dollar to Chinese yuan rate">
   <meta property="og:description" content="Daily reference rate from US dollar to Chinese yuan, with a 30-day range and common amounts.">
   <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/usd-to-cny.html">
-    <script src="pair.js" defer></script>
-  <link rel="stylesheet" href="theme.css?v=20261229p1v2">
-  <script src="theme.js"></script>
+    <script src="pair.js?v=20261229p1live" defer></script>
+  <link rel="stylesheet" href="theme.css?v=20261230rd">
+  <link rel="stylesheet" href="redesign.css?v=20261230rd">
+  <script src="redesign.js?v=20261230rd" defer></script>
+  <script src="theme.js?v=20261229p1live"></script>
 </head>
 <body data-page="info" data-from="USD" data-to="CNY">
   <a class="sr-only" href="#main-content">Skip to main content</a>
@@ -28,19 +30,18 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></span> Send<span>Rate</span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="index.html">Compare Transfers</a>
-        <a href="convert.html">Currency Converter</a>
+        <a href="index.html">Compare</a>
+        <a href="convert.html">Calculator</a>
         <a href="markets.html">Markets</a>
-        <a href="analytics.html">Analytics</a>
+        <a href="analytics.html">Charts</a>
         <a href="insights.html">Insights</a>
         <a href="providers.html">Providers</a>
-        <a href="alerts.html">Rate Alerts</a>
-        <a href="dashboard.html">Sign in</a>
+        <a href="about.html">About</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="main-content">
 <section class="card"><h1>USD to CNY: US dollar to Chinese yuan</h1><p id="pair-rate" role="status">Loading rate…</p><p id="pair-range"></p>
 <div class="dash-scroll"><table class="dash"><thead><tr><th>USD</th><th>CNY</th></tr></thead><tbody id="pair-rows"></tbody></table></div>
 <p class="fine">Source: Frankfurter reference rates. Not a transfer quote: providers add fees and may use a different rate.</p>

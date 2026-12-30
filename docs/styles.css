@@ -926,7 +926,7 @@ html body[data-page='home'] main #compare .premium-calculator .calc-pair-selects
   flex: 0 0 auto; max-width: 45%; min-height: 46px; padding: 8px 12px;
   border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink);
 }
-html body[data-page='home'] main #compare .premium-calculator .calc-pill-bar .swap-col { align-self: center; position: relative; z-index: 3; height: 12px; padding: 0; margin: 0; overflow: visible; }
+html body[data-page='home'] main #compare .premium-calculator .calc-pill-bar .swap-col { align-self: center; position: relative; z-index: 3; height: 56px; padding: 0; margin: 0; overflow: visible; }
 html body[data-page='home'] main #compare .premium-calculator .calc-pill-bar button.btn-swap {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
   width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0;
@@ -1113,8 +1113,9 @@ html body[data-page="home"] .site-footer { margin-top: 12px; padding-top: 36px; 
   html body[data-page='home'] main #compare .premium-stage { grid-template-columns: minmax(0,1fr); display: flex; flex-direction: column; align-items: stretch; gap: 26px; padding: 32px; }
   html body[data-page='home'] main #compare .hero.hero-home, html body[data-page='home'] main #compare .hero-home .hero-layout { display: contents; }
   html body[data-page='home'] main #compare .hero-home .hero-copy { order: 1; }
-  html body[data-page='home'] main #compare .premium-calculator { order: 2; width: 100%; box-sizing: border-box; }
-  html body[data-page='home'] main #compare .hero-map { order: 3; max-width: 100%; justify-content: center; align-self: center; }
+  html body[data-page='home'] main #compare .premium-calculator { order: 4; width: 100%; box-sizing: border-box; }
+  html body[data-page='home'] main #compare .hero-map { order: 2; max-width: 100%; justify-content: center; align-self: center; }
+  html body[data-page='home'] main #compare ul.premium-trust { order: 3; width: 100%; box-sizing: border-box; }
   html body[data-page='home'] main #compare .hero-map svg.ne-world-map { max-width: 620px; }
   html body[data-page='home'] main #compare .hero-home .lede { max-width: 600px; }
   html body[data-page='home'] main #compare ul.premium-trust { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -1241,4 +1242,120 @@ html body[data-page="home"] .site-header .header-inner .theme-toggle {
 html body[data-page="home"] main #compare .best-rate-featured a.btn-gold-cta::after { display: none; }
 html body[data-page="home"] main #compare .best-rate-featured a.btn-gold-cta span {
  position: relative; z-index: 1; opacity: 1; color: #112226 !important; -webkit-text-fill-color: #112226;
+}
+
+/* Mobile homepage order: hero text, world map, four trust boxes, then the calculator.
+   The trust list now lives inside .premium-stage (after the hero, before the calculator),
+   so DOM order, reading order and mobile visual order agree. On desktop the stage is a
+   two-column grid, so the trust list is placed explicitly on its own full-width row below
+   both columns, keeping the desktop arrangement: hero text + map left, calculator right,
+   trust boxes underneath. */
+@media (min-width: 1001px) {
+  html body[data-page='home'] main #compare .premium-stage > .hero.hero-home { grid-column: 1; grid-row: 1; }
+  html body[data-page='home'] main #compare .premium-stage > .premium-calculator { grid-column: 2; grid-row: 1; }
+  html body[data-page='home'] main #compare .premium-stage > ul.premium-trust { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Desktop: keep the trust boxes outside and below the hero panel, as before. The panel's
+   background, border and dotted texture are painted by ::after over the first grid row only,
+   so the trust list on the second row sits on the page background beneath the panel. */
+@media (min-width: 1001px) {
+  html body[data-page='home'] main #compare .premium-stage {
+    --stage-pad: clamp(28px,4vw,56px);
+    background: none; border-color: transparent;
+    padding-bottom: 0;
+  }
+  html body[data-page='home'] main #compare .premium-stage::before { display: none; }
+  html body[data-page='home'] main #compare .premium-stage::after {
+    display: block; grid-column: 1 / -1; grid-row: 1;
+    position: relative; z-index: -2; align-self: stretch; justify-self: stretch;
+    inset: auto; width: auto; height: auto; border-radius: 36px;
+    margin: calc(-1 * var(--stage-pad) - 1px) calc(-1 * var(--stage-pad) - 1px) calc(-1 * var(--stage-pad) - 1px);
+    -webkit-mask-image: none;
+    border: 1px solid #d5eee6;
+    background:
+      radial-gradient(rgba(13,124,117,.16) 1px,transparent 1px) 0 0 / 22px 22px,
+      radial-gradient(ellipse 60% 70% at 95% 5%, rgba(34,211,238,.22), transparent 70%),
+      radial-gradient(ellipse 55% 65% at 0% 100%, rgba(251,191,36,.12), transparent 70%),
+      linear-gradient(135deg,#e5f7f0 0%,#f3fcf8 55%,#dff5f3 100%);
+    box-shadow: none;
+  }
+  html body[data-page='home'] main #compare .premium-stage > ul.premium-trust {
+    margin: 24px calc(-1 * var(--stage-pad) - 1px) 0;
+  }
+  :root[data-theme="dark"] body[data-page="home"] main #compare .premium-stage { background: none; border-color: transparent; }
+  :root[data-theme="dark"] body[data-page="home"] main #compare .premium-stage::after {
+    border-color: #1a4b50;
+    background:
+      radial-gradient(rgba(94,234,212,.15) 1px,transparent 1px) 0 0 / 22px 22px,
+      radial-gradient(ellipse 60% 70% at 95% 5%,rgba(34,211,238,.16),transparent 70%),
+      linear-gradient(135deg,#062b2d 0%,#073638 55%,#062a2d 100%);
+  }
+}
+@media (min-width: 1001px) and (max-width: 1150px) {
+  html body[data-page='home'] main #compare .premium-stage { --stage-pad: 30px; }
+}
+
+/* ---------- Gulf -> Nepal provider rate board ---------- */
+html body[data-page='home'] main #compare .premium-calculator #payout-filter:disabled {
+  opacity: .62; cursor: not-allowed; border-style: dashed; background-color: var(--elevated); color: var(--muted);
+  -webkit-appearance: none; appearance: none; background-image: none;
+}
+html body[data-page='home'] main #compare .premium-calculator #payout-filter:disabled + .payout-filter-note {
+  color: var(--slate); font-size: .78rem;
+}
+html body[data-page='home'] main #compare #compare-results:focus,
+html body[data-page='home'] main #compare #gulf-board:focus { outline: none; }
+html body[data-page='home'] main #compare #compare-results, html body[data-page='home'] main #compare #results { scroll-margin-top: 96px; }
+html body[data-page='home'] main #compare #gulf-board.gulf-inline { margin: 16px 0; padding: 20px; border-radius: 20px; box-shadow: none; background: var(--p-soft); }
+html body[data-page='home'] main #compare #gulf-board {
+  display: block; padding: 30px; border-radius: 28px; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: var(--p-shadow); margin-top: 0; scroll-margin-top: 100px; min-width: 0;
+}
+html body[data-page='home'] main #compare #gulf-board[hidden] { display: none !important; }
+#gulf-board .gulf-eyebrow { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--p-teal); }
+#gulf-board .gulf-title { margin: 4px 0 12px; font-family: Manrope, Inter, sans-serif; font-size: 1.45rem; line-height: 1.25; color: var(--ink); }
+#gulf-board .gulf-label { margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--amber-bg); border: 1px solid var(--amber-line); color: var(--amber-ink); font-size: .86rem; font-weight: 600; line-height: 1.45; }
+#gulf-board .gulf-meta { margin: 0 0 14px; font-size: .84rem; color: var(--muted); line-height: 1.5; }
+#gulf-board .gulf-empty { margin: 0 0 14px; padding: 16px; border-radius: 14px; background: var(--p-soft); border: 1px dashed var(--line-strong); color: var(--ink); font-weight: 600; }
+#gulf-board .gulf-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+#gulf-board .gulf-row, #gulf-board .gulf-ref {
+  display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1fr) 140px;
+  gap: 12px 16px; align-items: center; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card);
+}
+#gulf-board .gulf-ref { background: var(--brand-cyan-soft); border-color: var(--line-strong); }
+#gulf-board .gulf-group { margin: 0 0 10px; font-family: Manrope, Inter, sans-serif; font-size: .95rem; line-height: 1.4; color: var(--p-teal); }
+#gulf-board .gulf-group-nofee { color: var(--ink); }
+#gulf-board .gulf-row-fee { border-color: var(--line-strong); }
+#gulf-board .gulf-fee { margin-bottom: 4px; min-width: 0; }
+#gulf-board .gulf-fee-v { font-size: .84rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#gulf-board .gulf-fee-none { font-size: .76rem; font-weight: 600; color: var(--amber-ink); overflow-wrap: anywhere; }
+#gulf-board .gulf-fee-note, #gulf-board .gulf-fee-src { overflow-wrap: anywhere; }
+#gulf-board .gulf-fee-link { color: var(--p-teal); font-weight: 600; text-decoration: underline; }
+#gulf-board .gulf-who, #gulf-board .gulf-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#gulf-board .gulf-name { font-size: .98rem; color: var(--ink); overflow-wrap: anywhere; }
+#gulf-board .gulf-kind, #gulf-board .gulf-k { font-size: .74rem; color: var(--muted); }
+#gulf-board .gulf-ref .gulf-kind, #gulf-board .gulf-ref .gulf-k { color: var(--brand-cyan-ink); }
+#gulf-board .gulf-v { font-size: .92rem; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#gulf-board .gulf-amount { color: var(--p-teal); font-size: 1.02rem; }
+#gulf-board .gulf-stale { align-self: flex-start; margin-top: 4px; padding: 2px 8px; border-radius: 8px; background: var(--amber-bg); color: var(--amber-ink); font-size: .72rem; font-weight: 600; }
+#gulf-board .gulf-visit {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 12px;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--p-teal); font-size: .84rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+#gulf-board .gulf-act .gulf-visit { width: 100%; }
+#gulf-board .gulf-visit:hover { border-color: var(--p-teal); }
+@media (max-width: 900px) {
+  #gulf-board .gulf-row, #gulf-board .gulf-ref { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  #gulf-board .gulf-who { grid-column: 1 / -1; }
+  #gulf-board .gulf-act { align-self: end; justify-self: end; }
+  #gulf-board .gulf-act .gulf-visit { width: auto; }
+}
+@media (max-width: 640px) {
+  html body[data-page='home'] main #compare #gulf-board { padding: 18px 12px; border-radius: 22px; scroll-margin-top: 124px; }
+  html body[data-page='home'] main #compare #gulf-board.gulf-inline { padding: 12px 8px; border-radius: 16px; }
+  html body[data-page='home'] main #compare #compare-results, html body[data-page='home'] main #compare #results { scroll-margin-top: 124px; }
+  #gulf-board .gulf-title { font-size: 1.2rem; }
+  #gulf-board .gulf-row, #gulf-board .gulf-ref { padding: 12px; gap: 10px; }
+  #gulf-board .gulf-row > .gulf-cell:not(.gulf-when) { grid-column: 1 / -1; }
 }

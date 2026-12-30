@@ -452,6 +452,13 @@
         fetchedAt: now().toISOString()
       };
       if (leg.updatedUtc) out.sourceUpdatedAt = leg.updatedUtc;
+      var observed = dayNumber(leg.date);
+      var age = observed === null ? null : dayNumber(isoDate(now())) - observed;
+      if (age === null || age > 14) {
+        out.isStale = true;
+        out.staleReason = "old-observation";
+        out.staleLabel = "Stale — original rate date " + (leg.date || "unknown");
+      }
       if (extra) Object.keys(extra).forEach(function (k) { out[k] = extra[k]; });
       return out;
     }

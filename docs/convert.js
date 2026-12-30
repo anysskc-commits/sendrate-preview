@@ -3,7 +3,7 @@
   var API = "https://api.frankfurter.dev/v2";
   var $ = function (i) { return document.getElementById(i); };
   var SVG_NS = "http://www.w3.org/2000/svg";
-  var names = {}, days = 30, seq = 0;
+  var names = {}, days = 30, seq = 0, initialUnsupported = false;
   var METALS = ["XAU", "XAG", "XPT", "XPD"];
   var SUPPORTED_ORIGINS = ["USD", "GBP", "EUR", "AUD", "CAD", "AED", "QAR", "SAR", "MYR", "SGD"];
   var REGION = {
@@ -57,7 +57,8 @@
     var s = String(raw == null ? "" : raw)
       .replace(/[\u0966-\u096f]/g, function (ch) { return String(ch.charCodeAt(0) - 0x0966); })
       .replace(/[,\s_]/g, "");
-    var n = parseFloat(s);
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+    var n = Number(s);
     return Number.isFinite(n) ? n : NaN;
   }
 
@@ -113,6 +114,7 @@
     $("meta").textContent = "";
     clearChart();
     $("change").textContent = "";
+    $("rate-rows").textContent = "";
   }
 
   function syncSaveLabel(a, b) {
@@ -129,7 +131,11 @@
     var amt = parseAmount($("amount").value);
     var id = ++seq;
     syncSaveLabel(a, b);
-    if (!a || !b) return fail("Choose a currency from the list.");
+    if (!a || !b) {
+      if (initialUnsupported) return fail("This converter only supports currencies listed by Frankfurter. No different currency has been substituted. Choose a currency from the list, or use the homepage converter.");
+      return fail("Choose a currency from the list.");
+    }
+    initialUnsupported = false;
     if (!(amt > 0)) return fail("Enter an amount above zero.");
     try { history.replaceState(null, "", "?from=" + a + "&to=" + b); } catch (e) {}
     var isSouthAsia = (b === "NPR" || b === "INR");
@@ -243,8 +249,11 @@
     var home = REGION[(navigator.language || "").split("-")[1]] || "USD";
     var a = (q.get("from") || "").toUpperCase();
     var b = (q.get("to") || "").toUpperCase();
-    setCode("from", names[a] ? a : names[home] ? home : "USD");
-    setCode("to", names[b] ? b : home === "USD" ? "EUR" : "USD");
+    if (a && !Object.prototype.hasOwnProperty.call(names, a)) $("from").value = a.slice(0, 12);
+    else setCode("from", a && names[a] ? a : names[home] ? home : "USD");
+    if (b && !Object.prototype.hasOwnProperty.call(names, b)) $("to").value = b.slice(0, 12);
+    else setCode("to", b && names[b] ? b : home === "USD" ? "EUR" : "USD");
+    initialUnsupported = !!((a && !Object.prototype.hasOwnProperty.call(names, a)) || (b && !Object.prototype.hasOwnProperty.call(names, b)));
     ["from", "to"].forEach(function (i) {
       $(i).addEventListener("focus", function () { this.select(); });
       $(i).addEventListener("change", update);
