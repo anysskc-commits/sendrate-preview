@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d7c75">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dq8dwmysp7hk1.cloudfront.net https://wise.com; connect-src 'self' https://api.frankfurter.dev https://api.wise.com https://www.bankofcanada.ca https://open.er-api.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Transfer Providers &amp; Banks Directory | SendRate Global</title>
+  <meta name="description" content="Explore international money transfer providers and banks including Wise, TapTap Send, Remitly, Western Union, WorldRemit, Chase, Wells Fargo, Barclays, SBI, HDFC, Nabil Bank and more.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='%235eead4' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261230rd">
+  <link rel="stylesheet" href="theme.css?v=20261230rd">
+  <link rel="stylesheet" href="redesign.css?v=20261230r2">
+  <script src="redesign.js?v=20261230rd" defer></script>
+  <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin>
+  <link rel="canonical" href="https://anysskc-commits.github.io/sendrate-global/providers.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Transfer Providers &amp; Banks Directory | SendRate Global">
+  <meta property="og:description" content="Explore international money transfer providers and banks including Wise, TapTap Send, Remitly, Western Union, WorldRemit, Chase, Wells Fargo, Barclays, SBI, HDFC, Nabil Bank and more.">
+  <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/providers.html">
+  <script src="theme.js?v=20261229p1live"></script>
+  <script src="config.js?v=20261230r2" defer></script>
+  <script src="data.js?v=20261229p1live" defer></script>
+  <script src="providers.js?v=20261229p1live" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SendRate Global home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></span> Send<span>Rate</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Compare</a>
+        <a href="convert.html">Calculator</a>
+        <a href="markets.html">Markets</a>
+        <a href="analytics.html">Charts</a>
+        <a href="insights.html">Insights</a>
+        <a href="providers.html" aria-current="page">Providers</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container main-stack" id="main-content">
+    <section class="card">
+      <div class="section-head">
+        <h1>Transfer providers &amp; international banks</h1>
+        <span class="qbadge qbadge-dir">Verified directory · No fabricated quotes</span>
+      </div>
+      <p>SendRate compares live country-verified quotes from both money transfer services and banks via the Wise Comparison API v4, and maintains an honest information-only directory for institutions without a connected live quote feed (including <strong>TapTap Send</strong> and regional banks). Instarem is excluded due to its planned consumer shutdown on January 31, 2027.</p>
+      <div class="provider-filters">
+        <label for="dest-pick">Destination corridor
+          <select id="dest-pick">
+            <option value="">All supported corridors (Nepal &amp; India)</option>
+            <option value="NPR">Nepal (NPR)</option>
+            <option value="INR">India (INR)</option>
+          </select>
+        </label>
+        <label for="type-pick">Institution type
+          <select id="type-pick">
+            <option value="">All (Transfer services &amp; Banks)</option>
+            <option value="moneyTransferProvider">Money transfer services</option>
+            <option value="bank">Banks</option>
+          </select>
+        </label>
+        <a href="index.html#compare" class="btn-secondary">Compare live quotes →</a>
+      </div>
+    </section>
+    <div id="provider-list" class="dir-grid"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Market reference rate (not a transfer quote)</strong> — Source: Frankfurter Central Bank Blend (Frankfurter API v2). <strong>Provider &amp; bank transfer quotes</strong> — Source: Wise Comparison API v4; confirm final checkout terms with the provider or bank. SendRate is a free, read-only financial information platform: it never holds, sends, or exchanges money.</p>
+      <div class="trust-note">
+        <p><strong>Data separation:</strong> Live verified provider/bank quotes, indicative reference rates, and information-only directory entries are always labelled separately.</p>
+        <p><strong>Contact / Feedback:</strong> <a href="https://github.com/anysskc-commits/sendrate-global/issues" target="_blank" rel="noopener noreferrer">Report a rate discrepancy or ask a question</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="providers.html">Providers &amp; Banks</a>
+        <a href="currencies.html">Currencies</a>
+        <a href="countries.html">Countries</a>
+        <a href="alerts.html">Rate Alerts</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

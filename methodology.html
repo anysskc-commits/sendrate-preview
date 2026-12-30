@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dq8dwmysp7hk1.cloudfront.net https://wise.com; connect-src 'self' https://api.frankfurter.dev https://api.wise.com https://www.bankofcanada.ca https://open.er-api.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Methodology — How SendRate compares rates to Nepal &amp; India</title>
+  <meta name="description" content="How SendRate sources indicative market reference rates (Frankfurter v2) and estimated provider quotes (Wise Comparison API v4), ranks providers by amount received, and handles 1-unit rates, caching and outages.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='%235eead4' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261230rd">
+  <link rel="canonical" href="https://anysskc-commits.github.io/sendrate-global/methodology.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Methodology — How SendRate compares rates to Nepal &amp; India">
+  <meta property="og:description" content="How SendRate sources indicative market reference rates (Frankfurter v2) and estimated provider quotes (Wise Comparison API v4), ranks providers by amount received, and handles 1-unit rates, caching and outages.">
+  <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/methodology.html">
+  <link rel="stylesheet" href="theme.css?v=20261230rd">
+  <link rel="stylesheet" href="redesign.css?v=20261230r2">
+  <script src="redesign.js?v=20261230rd" defer></script>
+  <script src="theme.js?v=20261229p1live"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SendRate home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></span> Send<span>Rate</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Compare</a>
+        <a href="convert.html">Calculator</a>
+        <a href="markets.html">Markets</a>
+        <a href="analytics.html">Charts</a>
+        <a href="insights.html">Insights</a>
+        <a href="providers.html">Providers</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <article class="prose">
+      <h1>Methodology</h1>
+      <p><em>Last updated: 26 December 2026</em></p>
+      <p>SendRate helps you see how much your family will actually receive before you send money to <strong>Nepal (NPR)</strong> or <strong>India (INR)</strong>. This page explains exactly where every number comes from, how providers are ranked, and what the labels mean.</p>
+
+      <h2>Two kinds of numbers, always labelled</h2>
+      <ul>
+        <li><strong>Indicative Market Rate (Reference)</strong> — a daily mid-market benchmark. It is not an offer from any provider and does not include provider fees or margins.</li>
+        <li><strong>Estimated bank-transfer quote</strong> — a provider's recently collected exchange rate, fee and estimated amount received for a given send amount. It is an estimate, not a guaranteed checkout quote.</li>
+      </ul>
+
+      <h2>1. Indicative reference rates — Frankfurter API v2</h2>
+      <p>Reference rates and history come live from the <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter API v2</a> (<code>api.frankfurter.dev/v2/rates</code>), which blends reference rates published by central banks and other official sources (shown as “Frankfurter Central Bank Blend”). No API key is required and no rate is hardcoded in SendRate.</p>
+      <p>Supported sending currencies (21): USD (USA), GBP (UK), AUD (Australia), CAD (Canada), EUR (Europe), AED (UAE), JPY (Japan), KRW (South Korea), QAR (Qatar), SAR (Saudi Arabia), MYR (Malaysia), KWD (Kuwait), OMR (Oman), BHD (Bahrain), SGD (Singapore), NZD (New Zealand), HKD (Hong Kong), CHF (Switzerland), SEK (Sweden), NOK (Norway) and DKK (Denmark), each against NPR and INR (42 corridors). Nepal (NPR) and India (INR) rates are loaded, cached and checked independently for every sending currency, so a problem with one destination never hides the other.</p>
+      <p>The <strong>7D / 30D / 90D</strong> chart requests the matching date range from Frankfurter v2 and shows the high, low and average of the daily reference rates in that window, plus whether today's rate is above or below the average.</p>
+      <p>On Nepal mode we also link to the official <a href="https://www.nrb.org.np/forex/" target="_blank" rel="noopener noreferrer">Nepal Rastra Bank forex page</a>. NRB's own API cannot be called reliably from browsers, so SendRate links to it instead of displaying its figures.</p>
+
+      <h2>2. Estimated provider quotes — Wise Comparison API v4</h2>
+      <p>The provider comparison uses informational third-party provider estimates, currently fetched from Wise's comparison endpoint (v4) (<code>api.wise.com/v4/comparisons</code>). This endpoint is not presented as a guaranteed unauthenticated public production API; partner authorization and a server-side proxy are planned before SendRate scales. It returns quotes that Wise collects from transfer providers, roughly hourly, for a bank-transfer style payment. For each provider we show:</p>
+      <ul>
+        <li>the provider's exchange rate,</li>
+        <li>the transfer fee,</li>
+        <li>the estimated amount the recipient receives, and</li>
+        <li>the time the quote was collected (UTC),</li>
+        <li>the total you pay (your send amount; the transfer fee is deducted from it before conversion),</li>
+        <li>the delivery method, shown as “Bank transfer”: Wise Comparison quotes are bank-transfer estimates and do not say which payout method (for example cash pickup, mobile wallet or UPI) that rate applies to, and</li>
+        <li>the estimated delivery time from the Wise feed when the provider supplies one; otherwise the provider's general speed note, or “Varies by payment method”.</li>
+      </ul>
+      <p>These are <strong>estimates</strong>. The provider's own checkout can differ depending on payment method, delivery speed, promotions and your sending country. On some routes, notably euro routes, providers have separate quotes per sending country. When the feed contains quotes from two or more sending countries, a <strong>“Sending from”</strong> selector appears above the comparison (default: Germany for EUR when available, otherwise the country quoted by most providers). Each provider is then ranked only on its quote for the selected sending country; providers whose quotes carry no sending country are kept, and providers that only quote from other countries are left out. Each card says which sending country its quote is for.</p>
+      <p>Reference rates load one destination at a time: on page load only the selected destination (Nepal or India) is requested for the 21 sending currencies, and the other destination is loaded the first time you switch to it.</p>
+      <p><strong>Coverage:</strong> as verified on 26 December 2026, the Wise feed returns provider quotes for USD, GBP, AUD, CAD, EUR, AED, JPY, MYR, SGD, NZD, HKD, CHF, SEK, NOK and DKK to both NPR and INR. It returns no providers for KRW, QAR, SAR, KWD, OMR and BHD. For those corridors SendRate does not call the Wise API and shows: “Live provider quotes aren't in the Wise API feed for this corridor yet — showing live indicative market rate &amp; provider directory”. Coverage is checked separately for Nepal and India.</p>
+
+      <h2>How providers are ranked</h2>
+      <ul>
+        <li>For a normal send amount, providers are ranked by the <strong>estimated amount the recipient receives after fees</strong>, highest first. The top provider gets the “#1 Best estimated receive” badge; every other provider shows how much less the recipient would get compared with #1.</li>
+        <li>Changing the amount re-fetches quotes and can change the ranking, because fees are often fixed.</li>
+        <li>Retail banks in the feed are hidden by default and can be included with the “Include retail banks” toggle where they exist.</li>
+        <li>Instarem is excluded because it is closing individual remittance services on 31 January 2027.</li>
+        <li>Ranking is never influenced by affiliate relationships. See the <a href="disclosure.html">Affiliate Disclosure</a>.</li>
+      </ul>
+
+      <h2>1-unit rate mode</h2>
+      <p>When you choose <strong>1</strong> (or another very small amount for which the feed returns no usable quotes), the fee would dominate or the feed returns nothing. SendRate then switches to <strong>1-unit rate mode</strong>: it uses each provider's estimated bank-transfer quote for 1,000 units of the sending currency and shows each provider's exchange rate, ranked by the highest rate (“#1 Best exchange rate”). The fee from that 1,000-unit quote is shown as a note. Transfer fees are not deducted in this mode, so use a realistic amount to compare actual payouts.</p>
+
+      <h2>Other providers</h2>
+      <p>Popular providers that are not in the Wise feed for your route (for example Taptap Send for Nepal, or Xe and Ria where absent) are listed separately under “Other popular providers for this route” with the note “Live quote not in API feed — check rate directly”. We do not estimate or guess their rates. This directory also lists each provider's general payout options for Nepal or India (for example bank deposit, mobile wallet, cash pickup or UPI). Those are general provider notes, not part of any live quote.</p>
+
+      <h2>Freshness, caching and outages</h2>
+      <ul>
+        <li>Reference rates carry their rate date; provider quotes carry their collection time.</li>
+        <li>While data loads, the page shows placeholder shimmer blocks rather than empty “Loading…” text.</li>
+        <li>Each successful response is saved in your browser's local storage, per corridor. If a later live fetch fails, SendRate shows that saved data labelled “Showing cached data from &lt;timestamp&gt; — live fetch failed”, with a “Retry live fetch” button.</li>
+        <li>If a live fetch fails and nothing is cached, SendRate shows “Live rate temporarily unavailable” with a Retry button. It never shows guessed or invented numbers.</li>
+      </ul>
+
+      <h2>Update frequency and contact</h2>
+      <p><strong>Update frequency:</strong> Market reference rates update daily (central-bank close) · Provider quotes refresh hourly from Wise Comparison API.</p>
+      <p>Spotted a figure that looks wrong? <a href="https://github.com/anysskc-commits/sendrate-global/issues" target="_blank" rel="noopener noreferrer">Report a rate discrepancy or ask a question</a> on GitHub.</p>
+
+      <h2>No money handling</h2>
+      <p>SendRate is free, independent and read-only. It never holds, receives, sends, converts or exchanges money, has no custody of funds, and does not deal in cryptocurrency. “Send with …” buttons simply open the provider's own website, where the transfer happens.</p>
+
+      <p><a href="index.html">← Back to the live comparison</a></p>
+    </article>
+  <section><h2>Global comparison</h2><p>The homepage shows only Wise comparison quotes whose sending and receiving countries match your choice. Payout methods are not supplied by that data. Reference rates come from Frankfurter.</p></section>
+</main>
+    <footer class="site-footer">
+    <div class="container">
+      <p><strong>Market reference rate (not a transfer quote)</strong> — Source: Frankfurter Central Bank Blend (Frankfurter API v2). <strong>Provider transfer quotes</strong> — Source: Wise Comparison API v4; confirm final checkout terms with the provider. SendRate is a free, read-only financial information platform: it never holds, sends, or exchanges money.</p>
+      <div class="trust-note">
+        <p><strong>Data separation:</strong> Verified live provider quotes, indicative reference rates, historical data, and directory-only provider entries are always labelled separately.</p>
+        <p><strong>Contact / Feedback:</strong> <a href="https://github.com/anysskc-commits/sendrate-global/issues" target="_blank" rel="noopener noreferrer">Report a rate discrepancy or ask a question</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="alerts.html">Rate Alerts</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

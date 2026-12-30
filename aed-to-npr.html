@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dq8dwmysp7hk1.cloudfront.net https://wise.com; connect-src 'self' https://api.frankfurter.dev https://api.wise.com https://www.bankofcanada.ca https://open.er-api.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>UAE to Nepal money transfer: compare AED to NPR rates | SendRate</title>
+  <meta name="description" content="Sending money from UAE to Nepal? Compare estimated provider payouts in NPR after fees for your AED amount, with the indicative AED to NPR market rate and 7, 30 and 90-day history.">
+  <link rel="canonical" href="https://anysskc-commits.github.io/sendrate-global/aed-to-npr.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c75'/%3E%3Cpath d='M8 20l6-6 4 4 6-8' stroke='%235eead4' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261230rd">
+  <script src="config.js?v=20261230r2" defer></script>
+  <script src="app.js?v=20261229p1live" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UAE to Nepal money transfer: compare AED to NPR rates | SendRate">
+  <meta property="og:description" content="Sending money from UAE to Nepal? Compare estimated provider payouts in NPR after fees for your AED amount, with the indicative AED to NPR market rate and 7, 30 and 90-day history.">
+  <meta property="og:url" content="https://anysskc-commits.github.io/sendrate-global/aed-to-npr.html">
+  <link rel="stylesheet" href="theme.css?v=20261230rd">
+  <link rel="stylesheet" href="redesign.css?v=20261230r2">
+  <script src="redesign.js?v=20261230rd" defer></script>
+  <script src="theme.js?v=20261229p1live"></script>
+</head>
+<body data-page="corridor" data-default-from="AED" data-default-to="NPR">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SendRate home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></span> Send<span>Rate</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Compare</a>
+        <a href="convert.html">Calculator</a>
+        <a href="markets.html">Markets</a>
+        <a href="analytics.html">Charts</a>
+        <a href="insights.html">Insights</a>
+        <a href="providers.html">Providers</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero page-hero">
+    <div class="container">
+      <div class="hero-copy">
+        <p class="crumbs"><a href="index.html">SendRate</a> › UAE to Nepal</p>
+        <div class="pill-row"><span class="pill"><span class="dot" aria-hidden="true"></span> Free · Read-only · No money handled</span></div>
+        <h1>🇦🇪 UAE to 🇳🇵 Nepal: compare AED to NPR transfer rates</h1>
+        <p class="lede">See which provider gives your family the best estimated payout in Nepali Rupees (Rs) when you send UAE Dirhams from UAE — before you send.</p>
+      </div>
+      <span class="hero-label" id="dest-label">Destination</span>
+      <div class="dest-grid" role="tablist" aria-labelledby="dest-label">
+        <button type="button" role="tab" id="tab-NPR" class="dest-card active" data-dest="NPR" aria-selected="true">
+          <span class="dest-flag" aria-hidden="true">🇳🇵</span>
+          <span class="dest-text"><strong>Nepal</strong><small>Receive in NPR</small></span>
+          <span class="dest-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" role="tab" id="tab-INR" class="dest-card" data-dest="INR" aria-selected="false">
+          <span class="dest-flag" aria-hidden="true">🇮🇳</span>
+          <span class="dest-text"><strong>India</strong><small>Receive in INR</small></span>
+          <span class="dest-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+
+      <span class="hero-label" id="origin-label">Where are you sending money from?</span>
+      <div class="origin-row" id="origin-row" role="group" aria-labelledby="origin-label"></div>
+    </div>
+  </section>
+
+  <main class="container main-stack">
+    <section class="card calculator" id="calculator" aria-labelledby="converter-title">
+      <div class="card-head">
+        <h2 id="converter-title">Compare your transfer</h2>
+        <div class="calc-route" id="calc-route" aria-live="polite"></div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="amount-cell">
+          <label class="field-label" for="amount">You send</label>
+          <div class="amount-input">
+            <input type="number" id="amount" inputmode="decimal" min="0" step="any" value="1000" aria-describedby="amount-help">
+            <span class="amount-ccy" id="amount-ccy">🇺🇸 USD</span>
+          </div>
+          <div class="amount-presets" id="amount-presets" role="group" aria-label="Quick amount">
+            <span class="amount-presets-label">Quick:</span>
+            <button type="button" class="amount-pill" data-amount="1" aria-pressed="false">1</button>
+            <button type="button" class="amount-pill" data-amount="100" aria-pressed="false">100</button>
+            <button type="button" class="amount-pill" data-amount="500" aria-pressed="false">500</button>
+            <button type="button" class="amount-pill" data-amount="1000" aria-pressed="false">1,000</button>
+            <button type="button" class="amount-pill" data-amount="2500" aria-pressed="false">2,500</button>
+          </div>
+          <p class="amount-hint" id="amount-help">Type any amount, or tap <strong>1</strong> for each provider's 1-unit rate.</p>
+        </div>
+
+        <div class="best-box" id="best-box" aria-live="polite">
+          <span class="skeleton sk-line" style="width:45%"></span>
+          <span class="skeleton sk-lg"></span>
+          <span class="skeleton sk-line" style="width:70%"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card compare" id="compare-card" aria-labelledby="compare-title">
+      <div class="card-head">
+        <h2 id="compare-title">Live provider comparison</h2>
+        <span class="badge badge-soft" id="compare-pair">AED → NPR · 1,000</span>
+      </div>
+      <div class="compliance">
+        <span class="badge badge-quote">Estimated bank-transfer quotes</span>
+        <span>Source: Wise Comparison API · Collected roughly hourly — confirm final checkout rate with provider.</span>
+      </div>
+      <div id="compare-cache"></div>
+      <div class="send-from" id="send-from" hidden>
+        <label for="send-from-select">Sending from</label>
+        <select id="send-from-select" aria-describedby="send-from-note"></select>
+        <span class="send-from-note" id="send-from-note">Quotes are filtered to the country you send from.</span>
+      </div>
+      <label class="bank-toggle" id="bank-toggle-wrap" hidden>
+        <input type="checkbox" id="include-banks"> <span id="bank-toggle-label">Include retail banks</span>
+      </label>
+      <p class="rate-mode-banner" id="rate-mode-banner" hidden></p>
+      <div id="compare" aria-live="polite"><span class="skeleton sk-card"></span><span class="skeleton sk-card"></span></div>
+      <button type="button" class="btn btn-ghost" id="compare-retry" hidden>Retry provider quotes</button>
+    </section>
+
+    <section class="card" aria-labelledby="context-title">
+      <div class="card-head">
+        <h2 id="context-title">Rate history</h2>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="badge badge-soft" id="context-pair">AED → NPR</span>
+          <div class="range-tabs" id="range-tabs" role="tablist" aria-label="Chart range">
+            <button type="button" class="range-tab" role="tab" data-range="7" aria-selected="false">7D</button>
+            <button type="button" class="range-tab active" role="tab" data-range="30" aria-selected="true">30D</button>
+            <button type="button" class="range-tab" role="tab" data-range="90" aria-selected="false">90D</button>
+          </div>
+        </div>
+      </div>
+      <div id="context" aria-live="polite"><span class="skeleton sk-line" style="width:40%"></span><span class="skeleton sk-chart"></span></div>
+    </section>
+
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title">All corridors to Nepal</h2>
+        <span class="badge">Indicative Market Rate (Reference)</span>
+      </div>
+      <div class="table-wrap">
+        <table class="rates-table">
+          <thead><tr><th>Send from</th><th>Indicative rate</th><th>Rate date</th></tr></thead>
+          <tbody id="rates-body"><tr><td colspan="3"><span class="skeleton sk-line"></span></td></tr></tbody>
+        </table>
+      </div>
+      <p class="fine" id="table-source"></p>
+    </section>
+
+    <section class="card" id="nrb-card" aria-labelledby="nrb-title">
+      <div class="card-head">
+        <h2 id="nrb-title">Nepal Rastra Bank official rates</h2>
+        <span class="badge badge-soft">Official reference</span>
+      </div>
+      <div id="nrb"></div>
+      <p class="fine">Nepal Rastra Bank publishes its own official daily buy/sell rates, separate from the Frankfurter market blend above. <a id="nrb-link" href="https://www.nrb.org.np/forex/" target="_blank" rel="noopener noreferrer">View NRB forex page →</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="providers-title">
+      <div class="section-head">
+        <h2 id="providers-title">Other popular providers for this route</h2>
+        <p class="muted" id="providers-note">Payout options and speeds are general notes and can change; the provider's checkout shows the exact rate, fee and amount received.</p>
+      </div>
+      <label class="method-filter" hidden>Payout method <select id="method-filter"><option value="">All</option></select></label>
+      <div class="providers" id="providers"></div>
+    </section>
+
+    <section class="cta" aria-labelledby="tg-title">
+      <div>
+        <p class="eyebrow light tg-eyebrow">Telegram alerts <span class="upcoming-pill" id="tg-upcoming">Upcoming feature</span></p>
+        <h2 id="tg-title">Get pinged when the rate hits your target</h2>
+        <p id="tg-copy" data-live-copy="Set a target like “alert me when 1 USD reaches Rs 150” and get a Telegram message when the indicative reference rate reaches it. Or follow the daily morning summary.">Free Nepal &amp; India Telegram rate alerts are launching next: set a target like “alert me when 1 USD reaches Rs 150” and get a Telegram message when the indicative reference rate reaches it, or follow the daily morning summary.</p>
+      </div>
+      <div class="cta-buttons" id="tg-buttons"></div>
+    </section>
+
+    <section class="card corridor-intro" aria-labelledby="about-corridor">
+      <h2 id="about-corridor">About sending money from UAE to Nepal</h2>
+      <p>The calculator above is pre-set to AED → NPR. Enter the amount you plan to send, or tap <strong>1</strong> to compare each provider's exchange rate for 1 AED. Providers are ranked by the estimated amount your recipient receives after transfer fees, using estimated bank-transfer quotes from the Wise Comparison API (collected roughly hourly). The mid-market figure is an indicative reference rate from Frankfurter v2, not a provider offer.</p>
+      <p>Always confirm the final rate, fees, payout method and delivery time on the provider's own checkout page before sending. SendRate never handles your money.</p>
+    </section>
+    <section class="corridors" aria-labelledby="popular-title">
+      <h2 id="popular-title">Popular corridors</h2>
+      <div class="corridor-grid">
+        <a href="usd-to-npr.html"><strong>🇺🇸 USA → 🇳🇵 Nepal</strong><small>USD to NPR</small></a>
+        <a href="aud-to-npr.html"><strong>🇦🇺 Australia → 🇳🇵 Nepal</strong><small>AUD to NPR</small></a>
+        <a href="gbp-to-npr.html"><strong>🇬🇧 UK → 🇳🇵 Nepal</strong><small>GBP to NPR</small></a>
+        <a href="aed-to-npr.html"><strong>🇦🇪 UAE → 🇳🇵 Nepal</strong><small>AED to NPR</small></a>
+        <a href="cad-to-npr.html"><strong>🇨🇦 Canada → 🇳🇵 Nepal</strong><small>CAD to NPR</small></a>
+        <a href="eur-to-npr.html"><strong>🇪🇺 Europe → 🇳🇵 Nepal</strong><small>EUR to NPR</small></a>
+        <a href="qar-to-npr.html"><strong>🇶🇦 Qatar → 🇳🇵 Nepal</strong><small>QAR to NPR</small></a>
+        <a href="sar-to-npr.html"><strong>🇸🇦 Saudi Arabia → 🇳🇵 Nepal</strong><small>SAR to NPR</small></a>
+        <a href="myr-to-npr.html"><strong>🇲🇾 Malaysia → 🇳🇵 Nepal</strong><small>MYR to NPR</small></a>
+        <a href="usd-to-inr.html"><strong>🇺🇸 USA → 🇮🇳 India</strong><small>USD to INR</small></a>
+        <a href="gbp-to-inr.html"><strong>🇬🇧 UK → 🇮🇳 India</strong><small>GBP to INR</small></a>
+        <a href="aed-to-inr.html"><strong>🇦🇪 UAE → 🇮🇳 India</strong><small>AED to INR</small></a>
+        <a href="eur-to-inr.html"><strong>🇪🇺 Europe → 🇮🇳 India</strong><small>EUR to INR</small></a>
+        <a href="aud-to-inr.html"><strong>🇦🇺 Australia → 🇮🇳 India</strong><small>AUD to INR</small></a>
+        <a href="cad-to-inr.html"><strong>🇨🇦 Canada → 🇮🇳 India</strong><small>CAD to INR</small></a>
+        <a href="sgd-to-inr.html"><strong>🇸🇬 Singapore → 🇮🇳 India</strong><small>SGD to INR</small></a>
+      </div>
+    </section>
+  </main>
+
+    <footer class="site-footer">
+    <div class="container">
+      <p><strong>Market reference rate (not a transfer quote)</strong> — Source: Frankfurter Central Bank Blend (Frankfurter API v2). <strong>Provider transfer quotes</strong> — Source: Wise Comparison API v4; confirm final checkout terms with the provider. SendRate is a free, read-only financial information platform: it never holds, sends, or exchanges money.</p>
+      <div class="trust-note">
+        <p><strong>Data separation:</strong> Verified live provider quotes, indicative reference rates, historical data, and directory-only provider entries are always labelled separately.</p>
+        <p><strong>Contact / Feedback:</strong> <a href="https://github.com/anysskc-commits/sendrate-global/issues" target="_blank" rel="noopener noreferrer">Report a rate discrepancy or ask a question</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="alerts.html">Rate Alerts</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosure.html">Affiliate disclosure</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
