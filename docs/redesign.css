@@ -232,3 +232,4 @@ html body[data-page='home'] main #compare #gulf-board { border-radius: 26px; }
 }
 .rd-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 :root[data-theme="dark"] .rd-markets .compact-links a { color: var(--emerald-dark); }
+html body[data-page="home"] main #compare .cmp-table tr.cmp-row-best a.btn-row-send, html body[data-page="home"] main #compare .cmp-table tr.cmp-row-best a.btn-row-send * { color: #ffffff !important; }
